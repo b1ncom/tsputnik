@@ -342,3 +342,7 @@ td .meter { width: 120px; display: inline-block; vertical-align: middle; margin-
 .circ-pct { font-size: 20px; font-weight: 600; min-width: 48px; text-align: right; }
 .circ-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
 .circ-foot .spark { width: 88px; height: 20px; flex: none; }
+
+/* OONI choropleth averaging-window picker in the top controls */
+.ctl-label { padding-left: 4px; }
+.seg.mini button { padding: 4px 8px; font-size: 12px; }

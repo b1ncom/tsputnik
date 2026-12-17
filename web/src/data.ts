@@ -107,6 +107,14 @@ export async function loadData(): Promise<Data> {
 
 export type Metric = "ioda" | "ooni";
 export const MIN_OONI = 30;
+// Averaging window for the OONI choropleth. 0 = all weeks up to the cursor.
+export const PERIODS: { label: string; weeks: number }[] = [
+  { label: "4 нед", weeks: 4 },
+  { label: "13 нед", weeks: 13 },
+  { label: "52 нед", weeks: 52 },
+  { label: "всё", weeks: 0 },
+];
+export const periodHint = (weeks: number) => (weeks === 0 ? "за всё время" : `за ${weeks} нед`);
 
 export const METRICS: Record<Metric, { label: string; title: string; unit: string; bins: number[]; hint: string }> = {
   ooni: {
@@ -114,7 +122,7 @@ export const METRICS: Record<Metric, { label: string; title: string; unit: strin
     title: "Доля аномалий",
     unit: "аномалий",
     bins: [20, 28, 35, 42],
-    hint: "Какая часть проверок сайтов у местных провайдеров закончилась сбоем за 4 недели. OONI.",
+    hint: "Какая часть проверок сайтов у местных провайдеров закончилась сбоем. OONI.",
   },
   ioda: {
     label: "Связность",
@@ -125,14 +133,14 @@ export const METRICS: Record<Metric, { label: string; title: string; unit: strin
   },
 };
 
-export function regionValue(data: Data, metric: Metric, id: string, week: number): { v: Num; n?: number } {
+export function regionValue(data: Data, metric: Metric, id: string, week: number, windowWeeks = 4): { v: Num; n?: number } {
   if (metric === "ioda") return { v: data.iodaWeekly[id]?.[week] ?? null };
   const r = data.ooni?.regions[id];
   if (!r) return { v: null, n: 0 };
-  // OONI coverage per region is thin, so pool the four weeks ending at `week`.
+  // OONI coverage per region is thin; pool `windowWeeks` weeks ending at `week` (0 = all weeks so far).
   let n = 0;
   let bad = 0;
-  for (let w = Math.max(0, week - 3); w <= week; w++) {
+  for (let w = windowWeeks > 0 ? Math.max(0, week - (windowWeeks - 1)) : 0; w <= week; w++) {
     n += r.n[w] ?? 0;
     bad += r.bad[w] ?? 0;
   }

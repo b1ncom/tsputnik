@@ -3,7 +3,7 @@ import { select } from "d3-selection";
 import "d3-transition";
 import { zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { METRICS, bin, fmtDate, fmtInt, fmtPct, fmtWeek, regionValue, type Data, type Metric } from "./data";
+import { METRICS, PERIODS, bin, fmtDate, fmtInt, fmtPct, fmtWeek, periodHint, regionValue, type Data, type Metric } from "./data";
 import { Panel } from "./Panel";
 
 const W = 1000;
@@ -68,7 +68,8 @@ export function MapView({ data }: { data: Data }) {
 
   const m = METRICS[metric];
   const at = useMemo(() => pointsAt(data, week), [data, week]);
-  const values = useMemo(() => Object.fromEntries(paths.map((p) => [p.id, regionValue(data, metric, p.id, week)])), [data, metric, week, paths]);
+  const [periodW, setPeriodW] = useState(4);
+  const values = useMemo(() => Object.fromEntries(paths.map((p) => [p.id, regionValue(data, metric, p.id, week, periodW)])), [data, metric, week, periodW, paths]);
 
   const strip = useMemo(() => {
     if (metric === "ioda")
@@ -176,7 +177,7 @@ export function MapView({ data }: { data: Data }) {
                     onPointerLeave={() => setHot((h) => (h === p.id ? null : h))}
                     fill={pointsOn ? "var(--land)" : v == null ? "url(#nodata)" : HEAT[bin(m.bins, v)]}
                     onClick={() => setSel(sel === p.id ? null : p.id)}
-                    onPointerMove={(e) => move(e, p.name, [v == null ? "мало данных за эту неделю" : `${m.unit} ${fmtPct(v)}`, ...(n != null && n > 0 ? [`замеров за 4 недели: ${fmtInt(n)}`] : [])])}
+                    onPointerMove={(e) => move(e, p.name, [v == null ? (metric === "ooni" ? `мало данных ${periodHint(periodW)}` : "мало данных за эту неделю") : `${m.unit} ${fmtPct(v)}`, ...(n != null && n > 0 ? [`замеров ${periodHint(periodW)}: ${fmtInt(n)}`] : [])])}
                   />
                 );
               })}
@@ -216,6 +217,17 @@ export function MapView({ data }: { data: Data }) {
                 Серверы Censored Planet
               </button>
             )}
+            {metric === "ooni" && (
+              <>
+                <span className="sep" />
+                <span className="ctl-label small muted">Усреднение</span>
+                <div className="seg mini">
+                  {PERIODS.map((p) => (
+                    <button key={p.weeks} className={periodW === p.weeks ? "on" : ""} onClick={() => setPeriodW(p.weeks)}>{p.label}</button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
 
           <div className="float zoom">
@@ -246,7 +258,7 @@ export function MapView({ data }: { data: Data }) {
             ) : (
               <>
                 <div className="t">{m.title}</div>
-                <div className="d small muted">{m.hint}</div>
+                <div className="d small muted">{m.hint}{metric === "ooni" ? ` Усреднено ${periodHint(periodW)}.` : ""}</div>
                 <div className="scale">
                   {HEAT.map((c) => <b key={c} style={{ background: c }} />)}
                   <span />
