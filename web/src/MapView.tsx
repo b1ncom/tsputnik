@@ -40,7 +40,7 @@ export function MapView({ data }: { data: Data }) {
   const [metric, setMetric] = useState<Metric>(data.ooni ? "ooni" : "ioda");
   const [week, setWeek] = useState(Math.max(0, data.weeks.length - 2)); // the current week is still filling up
   const [sel, setSel] = useState<string | null>(null);
-  const [layers, setLayers] = useState({ atlas: true, cp: false });
+  const [layers, setLayers] = useState({ atlas: false, cp: false });
   const [tip, setTip] = useState<Tip | null>(null);
   const [hot, setHot] = useState<string | null>(null);
   const [t, setT] = useState({ x: 0, y: 0, k: 1 });
