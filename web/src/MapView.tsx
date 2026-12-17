@@ -68,7 +68,7 @@ export function MapView({ data }: { data: Data }) {
 
   const m = METRICS[metric];
   const at = useMemo(() => pointsAt(data, week), [data, week]);
-  const [periodW, setPeriodW] = useState(4);
+  const [periodW, setPeriodW] = useState(0);
   const values = useMemo(() => Object.fromEntries(paths.map((p) => [p.id, regionValue(data, metric, p.id, week, periodW)])), [data, metric, week, periodW, paths]);
 
   const strip = useMemo(() => {
@@ -220,7 +220,6 @@ export function MapView({ data }: { data: Data }) {
             {metric === "ooni" && (
               <>
                 <span className="sep" />
-                <span className="ctl-label small muted">Усреднение</span>
                 <div className="seg mini">
                   {PERIODS.map((p) => (
                     <button key={p.weeks} className={periodW === p.weeks ? "on" : ""} onClick={() => setPeriodW(p.weeks)}>{p.label}</button>
@@ -258,7 +257,7 @@ export function MapView({ data }: { data: Data }) {
             ) : (
               <>
                 <div className="t">{m.title}</div>
-                <div className="d small muted">{m.hint}{metric === "ooni" ? ` Усреднено ${periodHint(periodW)}.` : ""}</div>
+                <div className="d small muted">{m.hint}{metric === "ooni" ? ` Данные ${periodHint(periodW)}.` : ""}</div>
                 <div className="scale">
                   {HEAT.map((c) => <b key={c} style={{ background: c }} />)}
                   <span />
