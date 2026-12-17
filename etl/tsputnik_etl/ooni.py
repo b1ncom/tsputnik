@@ -50,7 +50,7 @@ CATEGORIES = {
 }
 
 
-def _agg(ttl, **params) -> list[dict]:
+def _agg(ttl, tries=3, **params) -> list[dict]:
     """One aggregation call, retrying OONI's transient server errors.
 
     OONI's aggregation endpoint sporadically answers 400 {"detail":"Database query
@@ -58,22 +58,22 @@ def _agg(ttl, **params) -> list[dict]:
     on a retry, so one flaky request should not abort the whole pipeline.
     """
     url = f"{API}?{urlencode({'probe_cc': 'RU', **params})}"
-    for attempt in range(4):
+    for attempt in range(tries):
         try:
             return fetch_json(url, ttl_days=ttl, pause=1.0).get("result") or []
         except RuntimeError as e:
             msg = str(e)
             transient = "Database query error" in msg or any(f" {c} " in f" {msg} " for c in ("429", "500", "502", "503", "504"))
-            if attempt == 3 or not transient:
+            if attempt == tries - 1 or not transient:
                 raise
-            time.sleep(3 * (attempt + 1))
+            time.sleep(2 * (attempt + 1))
     return []
 
 
 def _agg_opt(ttl, **params) -> list[dict]:
-    """Like _agg, but for supplementary blocks: on persistent failure skip, don't abort."""
+    """Like _agg, but for supplementary blocks: fewer retries, and on failure skip, don't abort."""
     try:
-        return _agg(ttl, **params)
+        return _agg(ttl, tries=2, **params)
     except RuntimeError as e:
         print(f"    ooni: skip {params} ({e})")
         return []
