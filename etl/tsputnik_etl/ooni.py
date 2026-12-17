@@ -1,6 +1,7 @@
 """OONI: what is blocked, by provider (ASN). Regions are inferred from regional ASNs."""
 from __future__ import annotations
 
+import time
 from datetime import date, timedelta
 from urllib.parse import urlencode
 
@@ -50,9 +51,32 @@ CATEGORIES = {
 
 
 def _agg(ttl, **params) -> list[dict]:
-    q = {"probe_cc": "RU", **params}
-    r = fetch_json(f"{API}?{urlencode(q)}", ttl_days=ttl, pause=1.0)
-    return r.get("result") or []
+    """One aggregation call, retrying OONI's transient server errors.
+
+    OONI's aggregation endpoint sporadically answers 400 {"detail":"Database query
+    error"} (and 429/5xx) on sparse queries. Those are server-side and usually pass
+    on a retry, so one flaky request should not abort the whole pipeline.
+    """
+    url = f"{API}?{urlencode({'probe_cc': 'RU', **params})}"
+    for attempt in range(4):
+        try:
+            return fetch_json(url, ttl_days=ttl, pause=1.0).get("result") or []
+        except RuntimeError as e:
+            msg = str(e)
+            transient = "Database query error" in msg or any(f" {c} " in f" {msg} " for c in ("429", "500", "502", "503", "504"))
+            if attempt == 3 or not transient:
+                raise
+            time.sleep(3 * (attempt + 1))
+    return []
+
+
+def _agg_opt(ttl, **params) -> list[dict]:
+    """Like _agg, but for supplementary blocks: on persistent failure skip, don't abort."""
+    try:
+        return _agg(ttl, **params)
+    except RuntimeError as e:
+        print(f"    ooni: skip {params} ({e})")
+        return []
 
 
 def _years():
@@ -114,7 +138,7 @@ def build(asn_where: dict[int, set], asn_names: dict[int, str], region_ids: list
 
     tests = {t: blank() for t in TESTS}
     for a, b, ttl in _years():
-        for row in _agg(ttl, since=a, until=b, axis_x="measurement_start_day", axis_y="test_name", time_grain="week"):
+        for row in _agg_opt(ttl, since=a, until=b, axis_x="measurement_start_day", axis_y="test_name", time_grain="week"):
             if row["test_name"] in tests:
                 add(tests[row["test_name"]], row)
 
@@ -137,7 +161,7 @@ def build(asn_where: dict[int, set], asn_names: dict[int, str], region_ids: list
 
     services = []
     for sid, name, group, query in SERVICES:
-        rows = _agg(1, since=since, until=end.isoformat(), axis_x="probe_asn", **query)
+        rows = _agg_opt(1, since=since, until=end.isoformat(), axis_x="probe_asn", **query)
         nat = [0, 0]
         regs: dict[str, list] = {}
         for row in rows:
@@ -159,12 +183,12 @@ def build(asn_where: dict[int, set], asn_names: dict[int, str], region_ids: list
     for cid, name, kind, query, note in CIRCUMVENTION:
         nat = blank()
         for a, b, ttl in _years():
-            for row in _agg(ttl, since=a, until=b, axis_x="measurement_start_day", time_grain="week", **query):
+            for row in _agg_opt(ttl, since=a, until=b, axis_x="measurement_start_day", time_grain="week", **query):
                 add(nat, row)
         if sum(nat["n"]) < 200:  # too little data in RU to be worth a line
             continue
         regs: dict[str, list] = {}
-        for row in _agg(1, since=since, until=end.isoformat(), axis_x="probe_asn", **query):
+        for row in _agg_opt(1, since=since, until=end.isoformat(), axis_x="probe_asn", **query):
             where = asn_where.get(row["probe_asn"], set())
             if 0 < len(where) <= REGIONAL_MAX:
                 for r in where:
