@@ -20,6 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - name: Кэш ответов внешних API
+        uses: actions/cache@v4
+        with:
+          path: etl/.cache
+          # Уникальный ключ на прогон → кэш всегда пересохраняется с новыми
+          # записями, а restore-keys подтягивает самый свежий прошлый кэш.
+          key: etl-cache-${{ github.run_id }}
+          restore-keys: |
+            etl-cache-
       - name: Собрать данные
         working-directory: etl
         run: uv run tsputnik-etl
