@@ -1,0 +1,17 @@
+# ETL
+etl/.venv/
+etl/.cache/
+etl/__pycache__/
+**/__pycache__/
+*.pyc
+
+# web
+web/node_modules/
+web/dist/
+web/public/data/*.json
+web/public/data/*.geojson
+
+# keep committed, curated source data
+!data/
+
+.DS_Store

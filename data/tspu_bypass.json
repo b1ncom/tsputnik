@@ -1,0 +1,652 @@
+{
+  "generated": "2026-12-17",
+  "load": [
+    {
+      "title_ru": "Нет пересборки TCP-потока",
+      "text_ru": "ТСПУ не собирает TCP-поток заново (в отличие от «китайского файрвола», умеющего это минимум с 2013 года). Авторы IMC 2022 связывают это с архитектурой: множество дешёвых серийных устройств рядом с абонентами хуже объединяют ресурсы и потому слабее сопротивляются приёмам обхода, зато дешевле масштабируются.",
+      "kind": "measured",
+      "as_of": "2022",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        }
+      ]
+    },
+    {
+      "title_ru": "Лимит очереди IP-фрагментов — 45",
+      "text_ru": "ТСПУ буферизует IP-фрагменты и пересылает их по одному после прихода последнего. Очередь целиком отбрасывается, если фрагментов больше 45, если есть дубликат или перекрытие по смещению, либо по таймауту около 5 секунд. Лимит 45 нетипичен (у Linux по умолчанию 64) и использован исследователями как отпечаток ТСПУ.",
+      "value": "45 фрагментов / ~5 с",
+      "kind": "measured",
+      "as_of": "2022",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Xue et al., IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        }
+      ]
+    },
+    {
+      "title_ru": "ClientHello в нескольких пакетах обходит фильтр",
+      "text_ru": "Если запрещённое имя в TLS ClientHello разбито на несколько TCP-сегментов или IP-фрагментов, ТСПУ в 2022 году не склеивал их и не срабатывал. Это прямое следствие отсутствия пересборки потока и основа большинства локальных обходов.",
+      "kind": "measured",
+      "as_of": "2022",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Xue et al., IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        }
+      ]
+    },
+    {
+      "title_ru": "Короткие таймауты таблицы состояний",
+      "text_ru": "ТСПУ ведёт таблицу соединений с заметно более короткими таймаутами, чем ОС по умолчанию: запись об установленном TCP-соединении живёт около 480 секунд, а состояние блокировок — десятки–сотни секунд (40/75/420 с для разных механизмов SNI/QUIC). Авторы отмечают, что такие короткие таймауты сами по себе дают лазейки для обхода.",
+      "value": "ESTABLISHED ~480 с",
+      "kind": "measured",
+      "as_of": "2022",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Xue et al., IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        }
+      ]
+    },
+    {
+      "title_ru": "Слепая зона при асимметричной маршрутизации",
+      "text_ru": "Блокировку запускает только трафик, инициированный клиентом изнутри России и прошедший через устройство в исходящем направлении. Часть ТСПУ на транзитных маршрутах видит только восходящий трафик (upstream-only); такие устройства дают недоблокировку (срабатывание не на той стороне) и переблокировку (не могут понять, кто инициатор).",
+      "value": "upstream-only",
+      "kind": "measured",
+      "as_of": "2022",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Xue et al., IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        }
+      ]
+    },
+    {
+      "title_ru": "Сбои срабатывания зависят от оператора",
+      "text_ru": "Доля соединений, прошедших мимо блокировки, различалась по провайдерам: у «Ростелекома» доли процента (0,084% для SNI-I), у «ЭР-Телекома» до 2,19% (SNI-IV). Там, где на маршруте два устройства, для пропуска должны «промахнуться» оба.",
+      "value": "0,08–2,2% пропусков",
+      "kind": "measured",
+      "as_of": "2022",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Xue et al., IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        }
+      ]
+    },
+    {
+      "title_ru": "Остаточная блокировка (residual censorship)",
+      "text_ru": "После срабатывания ТСПУ держит блокировку по кортежу ещё какое-то время независимо от содержимого: для QUIC — 420 секунд на 4-tuple, причём каждый новый пакет продлевает таймер. Если первый пакет потока не вызвал блокировку, остальной поток «очищается» (residual clearance) и уже не анализируется. IP узла Tor оставался заблокированным минимум месяц после остановки узла.",
+      "value": "QUIC 420 с на 4-tuple",
+      "kind": "measured",
+      "as_of": "2026-04",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Heitmann et al., «On Russia's Early Introduction of QUIC SNI Censorship», FOCI 2026 (PDF)",
+          "url": "https://www.petsymposium.org/foci/2026/foci-2026-0010.pdf"
+        },
+        {
+          "title": "Xue et al., IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        }
+      ]
+    },
+    {
+      "title_ru": "QUIC: расшифровка Initial-пакета на каждом потоке",
+      "text_ru": "Чтобы блокировать QUIC по SNI, ТСПУ анализирует первый пакет всех UDP-потоков на порт назначения и расшифровывает QUIC Initial (ключи выводятся из публичных данных). По измерениям марта–апреля 2026 года затронут только QUIC v1, а QUIC v2 не фильтруется — возможная лазейка для обхода.",
+      "value": "QUIC v2 проходит",
+      "kind": "measured",
+      "as_of": "2026-04",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Heitmann et al., FOCI 2026 (PDF)",
+          "url": "https://www.petsymposium.org/foci/2026/foci-2026-0010.pdf"
+        }
+      ]
+    },
+    {
+      "title_ru": "Обрыв соединения после ~16 КБ",
+      "text_ru": "С 9 июня 2025 года ТСПУ пропускает лишь первые ~16 КБ ответа (10–14 пакетов, в зависимости от протокола), затем обрывает соединение вброшенными пакетами или потерей. Cloudflare подтвердила это у «Ростелекома», «МегаФона», «Вымпелкома», МТС и МГТС для HTTP/1.1, HTTP/2 и HTTP/3; затронуты и Hetzner, DigitalOcean, OVH.",
+      "value": "~16 КБ (10–14 пакетов)",
+      "kind": "measured",
+      "as_of": "2025-06",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Cloudflare Blog: Russian Internet users are unable to access the open Internet (26.06.2025)",
+          "url": "https://blog.cloudflare.com/russian-internet-users-are-unable-to-access-the-open-internet/"
+        }
+      ]
+    },
+    {
+      "title_ru": "Сообщения о перегрузке ТСПУ (март 2026)",
+      "text_ru": "Forbes со ссылкой на источник у оператора сообщил, что ТСПУ не хватает пропускной способности на весь трафик Рунета: временно открывались WhatsApp и YouTube на отдельных подсетях. Называли переброску мощностей на замедление Telegram и нагрузку от встроенного MTProxy, генерирующего «мусорный» трафик. Эксперт ComNews добавил, что РКН периодически удалённо перезагружает ТСПУ, при этом настройки сбрасываются и устройство какое-то время пропускает весь трафик. РКН нехватку мощностей отрицает.",
+      "kind": "reported",
+      "as_of": "2026-03",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Meduza (пересказ Forbes): оборудование для блокировок перегружено (19.03.2026)",
+          "url": "https://meduza.io/news/2026/03/19/forbes-roskomnadzor-perestal-spravlyatsya-s-blokirovkami-oborudovanie-u-operatorov-peregruzheno"
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "name_ru": "Фрагментация ClientHello (TCP-сегментация / IP-фрагментация)",
+      "what_ru": "Запрещённое имя в TLS ClientHello режется на несколько TCP-сегментов или IP-фрагментов, чтобы DPI, не собирающий поток, не увидел SNI целиком. Серверная разновидность — анонсировать малое TCP-окно в SYN/ACK, чтобы клиент сам разбил ClientHello.",
+      "tools": [
+        "zapret",
+        "GoodbyeDPI",
+        "byedpi"
+      ],
+      "status_ru": "В 2022 году работало против ТСПУ (measured). Остаётся базовым приёмом локальных обходчиков; «голая» фрагментация без фейков на части строгих IP-диапазонов уже детектируется, поэтому её комбинируют с desync.",
+      "kind": "measured",
+      "as_of": "2022",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Xue et al., IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        },
+        {
+          "title": "bol-van/zapret README (GitHub)",
+          "url": "https://github.com/bol-van/zapret"
+        }
+      ]
+    },
+    {
+      "name_ru": "Desync / фейковые пакеты (fake SNI, TTL/badseq/badsum)",
+      "what_ru": "Перед настоящим ClientHello (или в разрыв сегментов) вбрасывается поддельный пакет с «правильным» запрещённым именем, который видит DPI, но не получает сервер — за счёт заниженного TTL, неверной контрольной суммы (badsum), неверного seq (badseq) или TCP MD5-подписи. DPI сбивается с состояния, а сервер получает исходные данные.",
+      "tools": [
+        "zapret",
+        "GoodbyeDPI",
+        "byedpi"
+      ],
+      "status_ru": "Основной рабочий класс приёмов в 2023–2026 (tool-doc / community). Конкретные параметры постоянно подстраивают под ТСПУ; badsum часто режут домашние роутеры и чипы MediaTek, поэтому fooling подбирают по месту.",
+      "kind": "tool-doc",
+      "as_of": "2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "bol-van/zapret README (GitHub)",
+          "url": "https://github.com/bol-van/zapret"
+        },
+        {
+          "title": "ValdikSS/GoodbyeDPI README (GitHub)",
+          "url": "https://github.com/ValdikSS/GoodbyeDPI"
+        },
+        {
+          "title": "net4people/bbs #108: Blocking of HTTP/3 (QUIC) in Russia",
+          "url": "https://github.com/net4people/bbs/issues/108"
+        }
+      ]
+    },
+    {
+      "name_ru": "Split Handshake и уменьшенное TCP-окно (серверные)",
+      "what_ru": "Сервер отвечает на SYN не SYN/ACK, а SYN (split handshake) либо анонсирует малое окно — так меняется последовательность пакетов, которую ТСПУ считает «клиентской», и срабатывание не запускается. Не требует настройки на стороне клиента.",
+      "tools": [],
+      "status_ru": "Работает для доменов, блокируемых механизмом SNI-I (measured, 2022). Не спасает от SNI-II и от upstream-only ТСПУ, которые видят только исходящий трафик; РКН может «залатать», отфильтровав малые окна в SYN/ACK.",
+      "kind": "measured",
+      "as_of": "2022",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Xue et al., IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        }
+      ]
+    },
+    {
+      "name_ru": "Модификация ClientHello (padding, предварительная TLS-запись)",
+      "what_ru": "К триггерному ClientHello добавляют расширение-паддинг или перед ним вставляют отдельную TLS-запись, чтобы сбить парсер SNI. TLS record fragmentation (--tlsrec в byedpi) разбивает одну TLS-запись на несколько.",
+      "tools": [
+        "byedpi",
+        "zapret"
+      ],
+      "status_ru": "В 2022 году помогало обойти ТСПУ (measured). При этом приём «TTL-ограниченный случайный пакет перед ClientHello» к 2022 году уже перестал работать — «окно инспекции» расширили на более поздние пакеты сессии.",
+      "kind": "measured",
+      "as_of": "2022",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Xue et al., IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        },
+        {
+          "title": "hufrea/byedpi README (GitHub)",
+          "url": "https://github.com/hufrea/byedpi"
+        }
+      ]
+    },
+    {
+      "name_ru": "QUIC v2 и смена порта / Alt-Svc",
+      "what_ru": "Поскольку фильтр нацелен на QUIC v1 и исторически на порт 443, обходом может быть использование QUIC v2 либо перевод HTTP/3 на нестандартный порт (через HTTPS-запись DNS или заголовок Alt-Svc).",
+      "tools": [],
+      "status_ru": "QUIC v2 по измерениям марта–апреля 2026 года не фильтруется (measured). Но смена порта уже ненадёжна: современная блокировка QUIC по SNI в Петербурге и Новосибирске замечена на всех портах вплоть до 65535, в Москве не трогали лишь часть системных портов.",
+      "kind": "measured",
+      "as_of": "2026-04",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Heitmann et al., FOCI 2026 (PDF)",
+          "url": "https://www.petsymposium.org/foci/2026/foci-2026-0010.pdf"
+        },
+        {
+          "title": "net4people/bbs #108",
+          "url": "https://github.com/net4people/bbs/issues/108"
+        }
+      ]
+    },
+    {
+      "name_ru": "Domain fronting / ECH (Encrypted Client Hello)",
+      "what_ru": "Domain fronting прячет реальный адресат за SNI крупного CDN (внешне — обращение к разрешённому сайту). ECH шифрует сам ClientHello, убирая SNI из открытого вида, чтобы DPI не мог прочитать имя.",
+      "tools": [
+        "Cloak"
+      ],
+      "status_ru": "ECH в России блокируется с ночи на 6 ноября 2024 года: ЦМУ ССОП объявил ECH средством обхода, ограничиваемым ТСПУ, и рекомендовал отказаться от Cloudflare в пользу отечественного CDN (official). Domain fronting сужается по мере того, как CDN отключают поддержку разных SNI.",
+      "kind": "official",
+      "as_of": "2024-11",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Meduza: РКН рекомендовал отказаться от Cloudflare из-за ECH (07.11.2024)",
+          "url": "https://meduza.io/news/2024/11/07/roskomnadzor-rekomendoval-vladeltsam-saytov-otkazatsya-ot-ispolzovaniya-servisa-cloudflare-iz-za-tehnologii-esn-ona-pomogaet-obhodit-blokirovki"
+        },
+        {
+          "title": "cbeuw/Cloak README (GitHub)",
+          "url": "https://github.com/cbeuw/Cloak"
+        }
+      ]
+    },
+    {
+      "name_ru": "Ретрансляция поверх разрешённого трафика",
+      "what_ru": "Трафик прячут внутрь того, что цензор не трогает. Snowflake гоняет Tor через одноразовые WebRTC-прокси волонтёров — для DPI это похоже на видеозвонок, а адреса постоянно меняются. WebTunnel заворачивает соединение в обычный HTTPS к настоящему сайту, и снаружи это неотличимо от визита на этот сайт. Conjure (refraction networking) прячет канал в трафике к незаблокированным серверам на уровне магистрали — отрезать его, не ломая «белую» часть интернета, трудно.",
+      "tools": [
+        "Snowflake",
+        "WebTunnel",
+        "Conjure"
+      ],
+      "status_ru": "Tor рекомендует для России именно их: Connection Assist пробует Snowflake, затем WebTunnel, затем obfs4. Это гонка — к середине 2025 большую часть мостов WebTunnel вычислили и заблокировали, Snowflake местами режут у отдельных операторов. Conjure Tor пока только раскатывает в странах с сильной цензурой.",
+      "kind": "tool-doc",
+      "as_of": "2025",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Tor Project — Staying ahead of censors in 2025",
+          "url": "https://blog.torproject.org/staying-ahead-of-censors-2025/"
+        },
+        {
+          "title": "Tor in Russia: a call for more WebTunnel bridges",
+          "url": "https://blog.torproject.org/call-for-webtunnel-bridges/"
+        },
+        {
+          "title": "Tor Browser — connecting from censored regions",
+          "url": "https://support.torproject.org/tor-browser/circumvention/connecting-from-censored-regions/"
+        }
+      ]
+    },
+    {
+      "name_ru": "Туннель через TURN-серверы разрешённых звонков",
+      "what_ru": "Видеозвонки гоняют медиапоток через TURN-серверы-ретрансляторы. В режиме белых списков звонки оставляют работать, поэтому TURN разрешённых сервисов (например, VK Звонки) остаётся доступен. Клиент открывает на таком сервере TURN-аллокации и пускает через них свой трафик, завёрнутый под DTLS-SRTP, — для DPI это выглядит как обычный звонок, а отрезать его нельзя, не сломав сами звонки.",
+      "tools": [
+        "turnrelay",
+        "whitelist-bypass"
+      ],
+      "status_ru": "Свежий приём под российские белые списки 2025 года — тот самый случай, когда разрешено лишь несколько отечественных сервисов. turnrelay подключается как outbound в sing-box; whitelist-bypass гонит данные через SFU сервиса из белого списка. Слабое место — сам TURN-сервер видит объём трафика и может его срезать.",
+      "kind": "tool-doc",
+      "as_of": "2025",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "turnrelay — туннель UDP через WebRTC TURN (VK Звонки и др.)",
+          "url": "https://github.com/romanrublev/turnrelay"
+        },
+        {
+          "title": "whitelist-bypass — туннель поверх WebRTC",
+          "url": "https://github.com/kulikov0/whitelist-bypass"
+        },
+        {
+          "title": "FOCI 2025: Using TURN Servers for Censorship Evasion",
+          "url": "https://www.petsymposium.org/foci/2025/foci-2025-0003.pdf"
+        }
+      ]
+    },
+    {
+      "name_ru": "VLESS + REALITY (маскировка под реальный TLS-сайт)",
+      "what_ru": "REALITY заставляет прокси-сервер выдавать себя за настоящий сторонний сайт: при отказе в соединении или активном зондировании трафик проксируется на реальный целевой сайт, поэтому для наблюдателя сервер неотличим от обычного веб-сервера, а поддельный сертификат не нужен. Клиент отличает «временно доверенный» сертификат от настоящего.",
+      "tools": [
+        "Xray-core"
+      ],
+      "status_ru": "Считается одним из самых устойчивых решений; по сообщениям с форумов VLESS/Xray был стабильнее WireGuard уже в августе 2023 (community). При этом в конце 2025 года, по данным РБК, настройки ТСПУ обновляли и против VLESS — эффективность зависит от конфигурации и может снижаться.",
+      "kind": "tool-doc",
+      "as_of": "2025-12",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "XTLS/REALITY README (GitHub)",
+          "url": "https://github.com/XTLS/REALITY"
+        },
+        {
+          "title": "XTLS/Xray-core (GitHub)",
+          "url": "https://github.com/XTLS/Xray-core"
+        },
+        {
+          "title": "ntc.party: Блокировка VPN-протоколов на ТСПУ (с 05.08.2023)",
+          "url": "https://ntc.party/t/блокировка-vpn-протоколов-на-тспу-05082023-xxxx202x/5124"
+        }
+      ]
+    },
+    {
+      "name_ru": "Обфускация WireGuard (AmneziaWG)",
+      "what_ru": "AmneziaWG дописывает к WireGuard маскировку: мусорные пакеты перед хендшейком (Jc/Jmin/Jmax), случайные размеры и заголовки сообщений (S1–S4, H1–H4), кастомные init-пакеты (I1–I5) и защиту заголовка, чтобы трафик не распознавался по сигнатуре WireGuard и сливался с обычным.",
+      "tools": [
+        "AmneziaWG"
+      ],
+      "status_ru": "Отвечает на детектирование WireGuard по сигнатуре (tool-doc). Остаётся актуальным, но в августе 2026 года при массовой блокировке VPN сам Amnezia сообщал о недоступности части серверов и менял протокол/клиент AmneziaWG — гонка продолжается (reported, low).",
+      "kind": "tool-doc",
+      "as_of": "2026-08",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "amnezia-vpn/amneziawg-go README (GitHub)",
+          "url": "https://github.com/amnezia-vpn/amneziawg-go"
+        },
+        {
+          "title": "Важные истории: крупнейшая блокировка VPN-сервисов (04.08.2026)",
+          "url": "https://istories.media/news/2026/08/04/vlasti-ustroili-krupneishuyu-blokirovku-vpn-servisov/"
+        }
+      ]
+    },
+    {
+      "name_ru": "Прокси, маскирующиеся под TLS/случайный трафик",
+      "what_ru": "Shadowsocks шифрует туннель так, что полезная нагрузка выглядит статистически случайной, и расширяется плагинами (v2ray-plugin, obfs). Cloak выдаёт сервер за обычный веб-сервер и устойчив к активному зондированию. obfs4 (Tor, переименован в lyrebird) делает трафик моста похожим на случайные байты для цензурируемых пользователей.",
+      "tools": [
+        "Shadowsocks",
+        "Cloak",
+        "obfs4"
+      ],
+      "status_ru": "Класс «look-like-nothing / look-like-TLS». Голый Shadowsocks и стандартные VPN-протоколы в России детектируются DPI; устойчивость даёт именно дополнительная обфускация/маскировка под TLS (community / tool-doc).",
+      "kind": "tool-doc",
+      "as_of": "2026",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "shadowsocks/shadowsocks-rust README (GitHub)",
+          "url": "https://github.com/shadowsocks/shadowsocks-rust"
+        },
+        {
+          "title": "cbeuw/Cloak README (GitHub)",
+          "url": "https://github.com/cbeuw/Cloak"
+        },
+        {
+          "title": "Tor Project: setup obfs4 bridge (community.torproject.org)",
+          "url": "https://community.torproject.org/relay/setup/bridge/"
+        }
+      ]
+    },
+    {
+      "name_ru": "OpenVPN с XOR-обфускацией",
+      "what_ru": "XOR-«скремблирование» трафика OpenVPN, чтобы скрыть сигнатуру протокола от DPI.",
+      "tools": [],
+      "status_ru": "Перестал надёжно работать: по докладу FOSDEM 2026, ТСПУ научился детектировать OpenVPN c XOR и начал блокировать такие узлы «за часы»; сначала выручала смена портов, потом — смена XOR-маски, но примерно за год это окно закрыли. С 2025 года — массовая блокировка OpenVPN+XOR.",
+      "kind": "reported",
+      "as_of": "2025",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "V. Repin, «The Russian Censorship Circumvention: a 5-Year Journey», FOSDEM 2026 (слайды)",
+          "url": "https://archive.fosdem.org/2026/events/attachments/LJDUCD-rus-censorship-2026-fosdem/slides/266923/fosdem-vp_0eoesvl.pdf"
+        }
+      ]
+    },
+    {
+      "name_ru": "Разворот направления соединения",
+      "what_ru": "Поскольку ТСПУ запускает блокировку только на соединениях, инициированных изнутри России, соединение, начатое с зарубежной стороны внутрь РФ, не цензурируется.",
+      "tools": [],
+      "status_ru": "Подтверждено и измерениями (measured, 2022), и тестами на ntc.party в августе 2023 (community). На практике неудобно: требует входящего соединения к клиенту, но объясняет, почему блокировки ТСПУ почти не видны снаружи.",
+      "kind": "measured",
+      "as_of": "2023-08",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Xue et al., IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        },
+        {
+          "title": "ntc.party: Блокировка VPN-протоколов на ТСПУ (с 05.08.2023)",
+          "url": "https://ntc.party/t/блокировка-vpn-протоколов-на-тспу-05082023-xxxx202x/5124"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "zapret",
+      "url": "https://github.com/bol-van/zapret",
+      "what_ru": "Автономный анти-DPI без сторонних серверов: nfqws (NFQUEUE) и tpws на Linux/BSD, winws на Windows; множество режимов --dpi-desync (multisplit, multidisorder, fake, seqovl, fake-tls и др.).",
+      "platform": "Linux / BSD / роутер (OpenWrt) / Windows",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "bol-van/zapret README (GitHub)",
+          "url": "https://github.com/bol-van/zapret"
+        }
+      ]
+    },
+    {
+      "name": "GoodbyeDPI",
+      "url": "https://github.com/ValdikSS/GoodbyeDPI",
+      "what_ru": "Windows-утилита обхода DPI на драйвере WinDivert: фрагментация первого пакета и HTTP-сессий, подмена Host-заголовка, фейковые пакеты с низким TTL/неверной суммой/seq; есть готовые скрипты для России.",
+      "platform": "Windows",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "ValdikSS/GoodbyeDPI README (GitHub)",
+          "url": "https://github.com/ValdikSS/GoodbyeDPI"
+        }
+      ]
+    },
+    {
+      "name": "byedpi (ciadpi)",
+      "url": "https://github.com/hufrea/byedpi",
+      "what_ru": "Локальный SOCKS-прокси с набором методов обхода: split, disorder, fake, oob/disoob, TLS record fragmentation (--tlsrec), fake-sni, авто-режимы, срабатывающие после признаков блокировки.",
+      "platform": "Linux / Windows / Android / Docker",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "hufrea/byedpi README (GitHub)",
+          "url": "https://github.com/hufrea/byedpi"
+        }
+      ]
+    },
+    {
+      "name": "Zapret-Discord-YouTube (Flowseal)",
+      "url": "https://github.com/Flowseal/zapret-discord-youtube",
+      "what_ru": "Готовая сборка zapret/winws под Windows с преднастроенными стратегиями для разблокировки Discord и YouTube; в README прямо сказано, что стратегии со временем могут переставать работать.",
+      "platform": "Windows",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "Flowseal/zapret-discord-youtube README (GitHub)",
+          "url": "https://github.com/Flowseal/zapret-discord-youtube"
+        }
+      ]
+    },
+    {
+      "name": "AmneziaWG / Amnezia VPN",
+      "url": "https://github.com/amnezia-vpn/amneziawg-go",
+      "what_ru": "Форк WireGuard с обфускацией (мусорные пакеты, рандомизация заголовков и размеров, кастомные init-пакеты, защита заголовка), чтобы скрыть сигнатуру WireGuard от DPI.",
+      "platform": "кроссплатформенно (Go/ядро, клиенты Amnezia)",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "amnezia-vpn/amneziawg-go README (GitHub)",
+          "url": "https://github.com/amnezia-vpn/amneziawg-go"
+        }
+      ]
+    },
+    {
+      "name": "Xray-core (VLESS + REALITY / XTLS Vision)",
+      "url": "https://github.com/XTLS/Xray-core",
+      "what_ru": "Прокси-платформа с протоколом VLESS и технологией REALITY — маскировкой под реальный сторонний TLS-сайт без поддельного сертификата и с устойчивостью к активному зондированию.",
+      "platform": "кроссплатформенно (сервер + клиенты)",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "XTLS/Xray-core (GitHub)",
+          "url": "https://github.com/XTLS/Xray-core"
+        },
+        {
+          "title": "XTLS/REALITY README (GitHub)",
+          "url": "https://github.com/XTLS/REALITY"
+        }
+      ]
+    },
+    {
+      "name": "Cloak",
+      "url": "https://github.com/cbeuw/Cloak",
+      "what_ru": "Pluggable transport, маскирующий прокси (Shadowsocks/OpenVPN/Tor) под обычный веб-трафик TLS; сервер неотличим от веб-сервера, поддерживает режим CDN/domain fronting.",
+      "platform": "Linux / кроссплатформенно",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "cbeuw/Cloak README (GitHub)",
+          "url": "https://github.com/cbeuw/Cloak"
+        }
+      ]
+    },
+    {
+      "name": "Shadowsocks (shadowsocks-rust)",
+      "url": "https://github.com/shadowsocks/shadowsocks-rust",
+      "what_ru": "Быстрый шифрованный туннель-прокси (SOCKS5/HTTP/TUN) с полезной нагрузкой без явных сигнатур; расширяется плагинами SIP003 (v2ray-plugin, xray-plugin) для обфускации.",
+      "platform": "Linux / Windows / macOS / Android / iOS",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "shadowsocks/shadowsocks-rust README (GitHub)",
+          "url": "https://github.com/shadowsocks/shadowsocks-rust"
+        }
+      ]
+    },
+    {
+      "name": "obfs4 / lyrebird (Tor)",
+      "url": "https://community.torproject.org/relay/setup/bridge/",
+      "what_ru": "Обфусцирующий pluggable transport для мостов Tor: делает трафик моста похожим на случайные байты, помогая цензурируемым пользователям подключаться; проект переименован в lyrebird.",
+      "platform": "Linux / кроссплатформенно (мосты Tor)",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "Tor Project: setup an obfs4 bridge (community.torproject.org)",
+          "url": "https://community.torproject.org/relay/setup/bridge/"
+        }
+      ]
+    },
+    {
+      "name": "Snowflake",
+      "url": "https://snowflake.torproject.org/",
+      "what_ru": "Tor через временные WebRTC-прокси волонтёров; стать таким прокси можно самому — расширением в браузере.",
+      "platform": "Tor Browser / расширение",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "Snowflake — Tor Project",
+          "url": "https://snowflake.torproject.org/"
+        }
+      ]
+    },
+    {
+      "name": "WebTunnel",
+      "url": "https://gitlab.torproject.org/tpo/anti-censorship/webtunnel",
+      "what_ru": "Мост Tor, который выглядит как обычный HTTPS-визит на настоящий работающий сайт.",
+      "platform": "Tor Browser",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "Tor in Russia: a call for more WebTunnel bridges",
+          "url": "https://blog.torproject.org/call-for-webtunnel-bridges/"
+        }
+      ]
+    },
+    {
+      "name": "Conjure",
+      "url": "https://refraction.network/",
+      "what_ru": "Refraction networking: канал прячется в трафике к незаблокированным серверам на магистрали.",
+      "platform": "pluggable transport",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "Tor Project — Staying ahead of censors in 2025",
+          "url": "https://blog.torproject.org/staying-ahead-of-censors-2025/"
+        }
+      ]
+    },
+    {
+      "name": "turnrelay",
+      "url": "https://github.com/romanrublev/turnrelay",
+      "what_ru": "Туннелирует UDP через TURN-серверы разрешённых звонков (VK Звонки и др.), маскируя трафик под медиапоток; подключается как outbound в sing-box.",
+      "platform": "sing-box",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "turnrelay",
+          "url": "https://github.com/romanrublev/turnrelay"
+        },
+        {
+          "title": "sing-box issue #4534",
+          "url": "https://github.com/SagerNet/sing-box/issues/4534"
+        }
+      ]
+    },
+    {
+      "name": "whitelist-bypass",
+      "url": "https://github.com/kulikov0/whitelist-bypass",
+      "what_ru": "Гонит данные поверх WebRTC через SFU сервиса из белого списка — для DPI это выглядит как видеозвонок.",
+      "platform": "кроссплатформенно",
+      "kind": "tool-doc",
+      "sources": [
+        {
+          "title": "whitelist-bypass",
+          "url": "https://github.com/kulikov0/whitelist-bypass"
+        }
+      ]
+    },
+    {
+      "name": "ntc.party (сообщество)",
+      "url": "https://ntc.party/",
+      "what_ru": "Русскоязычный форум исследователей обхода блокировок: именно здесь впервые разбирали фингерпринт QUIC, поведение ТСПУ по VPN-протоколам и подбирали параметры zapret/nfqws (данные форума — community, с низкой верификацией).",
+      "platform": "форум",
+      "kind": "community",
+      "sources": [
+        {
+          "title": "ntc.party: Блокировка VPN-протоколов на ТСПУ (с 05.08.2023)",
+          "url": "https://ntc.party/t/блокировка-vpn-протоколов-на-тспу-05082023-xxxx202x/5124"
+        }
+      ]
+    }
+  ],
+  "notes_ru": [
+    "Тема быстро меняется (cat-and-mouse): «работает/не работает» верно на конкретную дату, оператора и регион. По докладу FOSDEM 2026 и форумам ТСПУ часто обкатывает новые возможности в отдельных регионах и у отдельных ISP, поэтому разница между операторами — норма, а не противоречие источников.",
+    "Точные механики (лимит 45 фрагментов, таймауты 40/75/420/480 с, отсутствие пересборки TCP, асимметрия) измерены в 2021–2022 годах на 3–8 точках (Xue et al., IMC 2022); параметры QUIC перепроверены в марте–апреле 2026 (Heitmann et al., FOCI 2026). Остальные механики с тех пор в рецензируемых работах не обновлялись и могли измениться.",
+    "Поведение ТСПУ по VPN-протоколам (OpenVPN, WireGuard, L2TP, IKEv2, PPTP, после скольких пакетов рвётся сессия) — это тесты на ntc.party и наблюдения VPN-провайдеров (FOSDEM 2026), а не рецензируемые измерения: уверенность низкая/средняя, детали различались по операторам и датам.",
+    "Пример расхождения внутри community-источника: на ntc.party WireGuard у Tele2 блокировался после 5 Transport Data пакетов от сервера, а на проводном МТС — после первого; у Beeline два пользователя с одним и тем же сервером получили разный результат (один заблокирован, другой нет). Это согласуется с пооператорной/поабонентской вариативностью, а не опровергает друг друга.",
+    "Статусы обхода для zapret/GoodbyeDPI/byedpi — это описания самих инструментов (tool-doc) плюс форумные отчёты; независимых рецензируемых замеров их эффективности против ТСПУ в 2025–2026 найти не удалось. Параметры desync (fooling, split-pos, repeats, ttl) подбирают по месту, универсальной рабочей конфигурации нет.",
+    "zapret v1 переведён в режим EOL (только исправления ошибок), актуальной названа ветка zapret2 — конкретные опции в будущем могут отличаться.",
+    "Заявленную в задаче «уловку с ClientHello на 16 КБ» как приём обхода подтвердить отдельным источником в этот проход не удалось: надёжно задокументирован лишь сам обрыв соединения после ~16 КБ со стороны ТСПУ (Cloudflare, июнь 2025). Приём-обход на этом факте в базу не включён.",
+    "Про domain fronting: прямого свежего источника о его работе именно против ТСПУ в этот проход нет; указан концептуально и через режим CDN в Cloak. ECH, напротив, в России прямо ограничивается ТСПУ с ноября 2024 (ЦМУ ССОП).",
+    "obfs4/meek: страницу спецификации obfs4 на gitlab.torproject.org (403) и подробную страницу про meek/pluggable transports открыть не удалось; obfs4 описан по странице настройки моста Tor, meek/domain fronting — только концептуально. Эти пункты стоит перепроверить по первоисточникам.",
+    "События осени 2026 года (массовая блокировка 20+ VPN-сервисов 4 августа, детектирование VPN через приложения) описаны по журналистике и экспертным предположениям; технический механизм официально не раскрыт, уверенность низкая."
+  ]
+}

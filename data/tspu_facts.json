@@ -1,0 +1,1623 @@
+{
+  "generated": "2026-12-17",
+  "sections": [
+    {
+      "id": "hardware",
+      "title_ru": "Оборудование и ПО",
+      "facts": [
+        {
+          "title_ru": "Разработчик фильтра — RDP.RU",
+          "text_ru": "Исследователи IMC 2022 пишут, что устройства ТСПУ производит RDP.RU, а распределяет их Роскомнадзор. По данным «Новой газеты Европа», RDP.RU поставляет DPI-фильтры, балансировщики и часть систем центра управления; с 2024 года компания на 100% принадлежит «Ростелекому».",
+          "value": "RDP.RU",
+          "kind": "reported",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            },
+            {
+              "title": "Новая газета Европа: «Полный гид по блокировкам Рунета» (28.04.2026)",
+              "url": "https://novayagazeta.eu/articles/2026/04/28/polnyi-gid-po-blokirovkam-runeta"
+            }
+          ]
+        },
+        {
+          "title_ru": "ТСПУ — это EcoFilter",
+          "text_ru": "По словам ValdikSS, руководство, которое провайдер получил после установки ТСПУ, описывает обычный EcoFilter от RDP.RU. The Insider уточняет: фильтр EcoFilter работает под управлением ПО EcoDPIOS-DU на серверах Yadro Vegman N110.",
+          "value": "EcoFilter / EcoDPIOS-DU",
+          "kind": "reported",
+          "as_of": "2023",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "ntc.party: «About TSPU» (март 2022)",
+              "url": "https://ntc.party/t/about-tspu/2062"
+            },
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            }
+          ]
+        },
+        {
+          "title_ru": "Серверы: Yadro и Huawei на Intel Xeon",
+          "text_ru": "По данным The Insider, серверная часть — Yadro Vegman N110 (Intel Xeon) и Huawei FusionServer 1288H (процессоры и чипсеты Intel): 965 серверов Huawei куплено в 2022 году, ещё 2404 планировалось на 2023–2024 годы.",
+          "value": "Yadro Vegman N110, Huawei 1288H",
+          "kind": "reported",
+          "as_of": "2023",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            }
+          ]
+        },
+        {
+          "title_ru": "Bypass-модули",
+          "text_ru": "The Insider называл поставщиком bypass-устройств израильскую Silicom (поставки напрямую в ДЦОА). «Новая газета Европа» в 2026 году называет поставщиком bypass-модуля компанию «Булат», а сетевых адаптеров для него — «Сигналтек». Модуль пускает трафик в обход фильтра при отказе или перегрузке.",
+          "value": "Silicom → «Булат»",
+          "kind": "reported",
+          "as_of": "2026",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            },
+            {
+              "title": "Новая газета Европа: «Полный гид по блокировкам Рунета» (28.04.2026)",
+              "url": "https://novayagazeta.eu/articles/2026/04/28/polnyi-gid-po-blokirovkam-runeta"
+            }
+          ]
+        },
+        {
+          "title_ru": "Коммутаторы и балансировщик",
+          "text_ru": "Коммутаторы для ТСПУ поставляет новосибирский «Элтекс» (называются модели MES 3348 и MES 5332A), балансировщик трафика «Визирь» — «Сигналтек».",
+          "kind": "reported",
+          "as_of": "2026",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Новая газета Европа: «Полный гид по блокировкам Рунета» (28.04.2026)",
+              "url": "https://novayagazeta.eu/articles/2026/04/28/polnyi-gid-po-blokirovkam-runeta"
+            },
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            }
+          ]
+        },
+        {
+          "title_ru": "Канал управления — криптошлюзы «Континент»",
+          "text_ru": "Связь ТСПУ с Роскомнадзором и получение списков фильтрации идёт через VPN-шлюзы «Континент» компании «Код безопасности».",
+          "value": "«Континент»",
+          "kind": "reported",
+          "as_of": "2026",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Новая газета Европа: поставщики оборудования для ТСПУ и выходцы из силовых структур (28.04.2026)",
+              "url": "https://novayagazeta.eu/articles/2026/04/28/v-rukovodstve-chetyrekh-iz-semi-kompanii-postavliaiushchikh-oborudovanie-dlia-tspu-est-vykhodtsy-iz-silovykh-struktur-news"
+            },
+            {
+              "title": "Новая газета Европа: «Полный гид по блокировкам Рунета» (28.04.2026)",
+              "url": "https://novayagazeta.eu/articles/2026/04/28/polnyi-gid-po-blokirovkam-runeta"
+            },
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            }
+          ]
+        },
+        {
+          "title_ru": "Состав комплекса",
+          "text_ru": "По описанию «Новой газеты Европа», комплекс состоит из DPI-фильтра, bypass-модуля, балансировщика, системы хранения данных, криптошлюза и промежуточных серверов, которые загружают и обновляют списки фильтрации.",
+          "kind": "reported",
+          "as_of": "2026",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Новая газета Европа: «Полный гид по блокировкам Рунета» (28.04.2026)",
+              "url": "https://novayagazeta.eu/articles/2026/04/28/polnyi-gid-po-blokirovkam-runeta"
+            }
+          ]
+        },
+        {
+          "title_ru": "Интегратор — АО «ДЦОА»",
+          "text_ru": "Генеральный подрядчик по установке ТСПУ — АО «Данные — центр обработки и автоматизации» (создано в 2019 году), заказчик — ФГУП «ГРЧЦ». По данным CNews, ДЦОА контролируется АО «Градиент», структурой «Ростелекома»; выручка ДЦОА за 2022 год — 12,4 млрд рублей.",
+          "value": "ДЦОА",
+          "kind": "reported",
+          "as_of": "2026",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            },
+            {
+              "title": "SecurityLab (по данным CNews): закупка ДЦОА 154 серверов на 1,31 млрд (11.06.2026)",
+              "url": "https://www.securitylab.ru/news/573655.php"
+            },
+            {
+              "title": "Новая газета Европа: «Полный гид по блокировкам Рунета» (28.04.2026)",
+              "url": "https://novayagazeta.eu/articles/2026/04/28/polnyi-gid-po-blokirovkam-runeta"
+            }
+          ]
+        },
+        {
+          "title_ru": "Кто управляет",
+          "text_ru": "Настраивают и управляют ТСПУ только специалисты Роскомнадзора и ГРЧЦ (Центр мониторинга и управления сетью связи общего пользования, ЦМУ ССОП). Оператор обязан дать место, питание и удалённый доступ и не имеет доступа к самому оборудованию.",
+          "value": "РКН / ГРЧЦ (ЦМУ ССОП)",
+          "kind": "official",
+          "as_of": "2024",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Приказ Роскомнадзора от 19.02.2024 № 25 (технические условия установки ТСПУ)",
+              "url": "https://pravo.ppt.ru/prikaz/roskomnadzor/n-25-295669"
+            },
+            {
+              "title": "Хабр: Липов — все узлы связи на 100% оснащены ТСПУ (24.10.2023)",
+              "url": "https://habr.com/ru/news/769678/"
+            },
+            {
+              "title": "Постановление Правительства РФ от 12.02.2020 № 127 (правила централизованного управления)",
+              "url": "https://legalacts.ru/doc/postanovlenie-pravitelstva-rf-ot-12022020-n-127-ob-utverzhdenii/"
+            }
+          ]
+        },
+        {
+          "title_ru": "Закупка серверов 2026 года",
+          "text_ru": "В июне 2026 года ДЦОА объявил закупку не менее 154 серверов на 1,31 млрд рублей: два Intel Xeon Gold 6530 (по 32 ядра), от 1 ТБ DDR5, сетевая карта Intel X710 с четырьмя портами 10 Гбит/с. Назначение официально не раскрыто; связь с ТСПУ — предположение аналитиков.",
+          "value": "154 сервера, 1,31 млрд ₽",
+          "kind": "reported",
+          "as_of": "2026-06",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "SecurityLab (по данным CNews): закупка ДЦОА 154 серверов на 1,31 млрд (11.06.2026)",
+              "url": "https://www.securitylab.ru/news/573655.php"
+            }
+          ]
+        },
+        {
+          "title_ru": "Зависимость от импорта",
+          "text_ru": "По данным The Insider, база оборудования почти полностью импортная: процессоры Intel, компоненты от Huawei, GLSUN, MSI и других; сама RDP.RU на момент публикации не была под санкциями.",
+          "kind": "reported",
+          "as_of": "2023",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "title_ru": "Размещение в сети",
+      "facts": [
+        {
+          "title_ru": "Устройство стоит в разрыве сети (in-path)",
+          "text_ru": "Все шесть обнаруженных типов блокировки требуют изменять или отбрасывать пакеты, поэтому ТСПУ работает в разрыве канала, а не на копии трафика, как «Великий китайский файрвол».",
+          "value": "in-path",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Близко к абоненту",
+          "text_ru": "На трёх точках измерения ТСПУ находились в пределах первых трёх хопов; в масштабном скане более чем в 69% случаев — в двух хопах от конечного адреса. Роскомнадзор рекомендует ставить ТСПУ до CG-NAT.",
+          "value": "≤2 хопа в 69% случаев",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Масштаб по данным скана 2022 года",
+          "text_ru": "Из 4 005 138 проверенных адресов в 4986 автономных системах 1 013 600 (25,31%) в 650 АС показали характерную для ТСПУ обработку IP-фрагментов; выявлено 6871 уникальное «ТСПУ-звено». Авторы считают это нижней оценкой: устройства за NAT метод не видит.",
+          "value": "≥6871 звено, 650 АС",
+          "kind": "measured",
+          "as_of": "2022-04",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Жилые сети, а не дата-центры",
+          "text_ru": "Арендованные в российских дата-центрах серверы почти не испытывали цензуры ТСПУ, все три домашних подключения — испытывали. На адресах с портом 7547 (TR-069, домашние роутеры) ТСПУ встречается втрое чаще, чем на «серверных» портах.",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Несколько ТСПУ на одном маршруте",
+          "text_ru": "У «Ростелекома» и ОБИТа найдено второе устройство дальше по маршруту, которое видит только исходящий трафик (upstream-only). Такие устройства дают и недоблокировку, и ложные срабатывания.",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "«Цензура как услуга» у магистральных операторов",
+          "text_ru": "Мелкие провайдеры могут не ставить ТСПУ, если их трафик идёт через ТСПУ вышестоящего оператора: в Тюмени трафик нескольких небольших сетей проходил через устройство в сети «Ростелекома».",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Два типа установки",
+          "text_ru": "По данным «Новой газеты Европа», есть ТСПУ типа А — ближе к абонентам, умеют блокировать VPN-протоколы и замедлять сервисы, и типа Б — на магистральных маршрутах, блокируют только сайты из реестра. Источник — анонимная презентация, которую опрошенные изданием эксперты сочли правдоподобной.",
+          "value": "тип А / тип Б",
+          "kind": "reported",
+          "as_of": "2026",
+          "confidence": "low",
+          "sources": [
+            {
+              "title": "Новая газета Европа: «Полный гид по блокировкам Рунета» (28.04.2026)",
+              "url": "https://novayagazeta.eu/articles/2026/04/28/polnyi-gid-po-blokirovkam-runeta"
+            }
+          ]
+        },
+        {
+          "title_ru": "Заявленное покрытие — 100%",
+          "text_ru": "Глава Роскомнадзора Андрей Липов заявил в октябре 2023 года, что узлы мобильной, широкополосной и трансграничной связи закрыты ТСПУ на 100% и что этот показатель достигнут в августе. Независимой проверки нет; «Новая газета Европа» называет цифру завышенной.",
+          "value": "100% (заявление РКН)",
+          "kind": "official",
+          "as_of": "2023-10",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Медиазона: Роскомнадзор отчитался об установке ТСПУ (25.10.2023)",
+              "url": "https://zona.media/news/2023/10/25/tspu"
+            },
+            {
+              "title": "Хабр: Липов — все узлы связи на 100% оснащены ТСПУ (24.10.2023)",
+              "url": "https://habr.com/ru/news/769678/"
+            },
+            {
+              "title": "Новая газета Европа: «Полный гид по блокировкам Рунета» (28.04.2026)",
+              "url": "https://novayagazeta.eu/articles/2026/04/28/polnyi-gid-po-blokirovkam-runeta"
+            }
+          ]
+        },
+        {
+          "title_ru": "Число узлов по годам",
+          "text_ru": "По данным СМИ со ссылкой на Роскомнадзор, в 2022 году у операторов установили 860 узлов ТСПУ, на 2023 год планировали около 1360; в 2024 году их было 1320, в 2025-м — 1406.",
+          "value": "1406 узлов (2025)",
+          "kind": "official",
+          "as_of": "2025",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Хабр: Липов — все узлы связи на 100% оснащены ТСПУ (24.10.2023)",
+              "url": "https://habr.com/ru/news/769678/"
+            },
+            {
+              "title": "The Moscow Times: РКН нашёл нарушения правил установки ТСПУ у 33 операторов (12.01.2026)",
+              "url": "https://ru.themoscowtimes.com/2026/01/12/internet-provaideram-prigrozili-ugolovnimi-delami-zadopusk-rossiyan-nazablokirovannie-saiti-a184293"
+            }
+          ]
+        },
+        {
+          "title_ru": "Число устройств по контракту",
+          "text_ru": "По документам, которые изучил The Insider, контракт ГРЧЦ с ДЦОА предусматривал около 5000 устройств ТСПУ примерно на 350 узлах; EcoFilter — 1195 штук на 2022 год и ещё 3149 на 2023–2024 годы.",
+          "value": "~5000 устройств, ~350 узлов",
+          "kind": "reported",
+          "as_of": "2023",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            }
+          ]
+        },
+        {
+          "title_ru": "Мобильные сети — в первую очередь",
+          "text_ru": "Замедление Twitter в марте 2021 года Роскомнадзор объявил для 100% мобильных и 50% стационарных подключений. Блокировка VPN-протоколов в августе 2023 года тоже сильнее всего ударила по мобильным операторам.",
+          "value": "100% моб. / 50% фикс. (2021)",
+          "kind": "official",
+          "as_of": "2021-03",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «Throttling Twitter: An Emerging Censorship Technique in Russia», IMC 2021 (PDF)",
+              "url": "https://censorbib.nymity.ch/pdf/Xue2021a.pdf"
+            },
+            {
+              "title": "Meduza: сбои в работе VPN-протоколов (08.08.2023)",
+              "url": "https://meduza.io/feature/2023/08/08/polzovateli-vtoroy-den-zhaluyutsya-na-sboi-v-rabote-servisov-dlya-obhoda-blokirovok"
+            },
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            }
+          ]
+        },
+        {
+          "title_ru": "Хронология развёртывания",
+          "text_ru": "Закон о «суверенном интернете» (90-ФЗ) подписан 1 мая 2019 года, оборудование закупают и ставят ежегодно с 2020 года, первое зафиксированное применение — замедление Twitter 10 марта 2021 года.",
+          "kind": "official",
+          "as_of": "2021",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Федеральный закон от 01.05.2019 № 90-ФЗ (КонсультантПлюс)",
+              "url": "https://www.consultant.ru/document/cons_doc_LAW_323815/"
+            },
+            {
+              "title": "Хабр (пересказ Forbes): РКН потратит 59 млрд на обновление ТСПУ (10.09.2024)",
+              "url": "https://habr.com/ru/articles/842096"
+            },
+            {
+              "title": "Xue et al., «Throttling Twitter: An Emerging Censorship Technique in Russia», IMC 2021 (PDF)",
+              "url": "https://censorbib.nymity.ch/pdf/Xue2021a.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Весь трафик должен идти через ТСПУ",
+          "text_ru": "Приказ Роскомнадзора № 25 от 19.02.2024 требует, чтобы сеть оператора позволяла пропускать через ТСПУ весь трафик. За пропуск трафика в обход — штрафы по ч. 1 ст. 13.42.1 КоАП, при повторе — уголовная статья 274.2 УК.",
+          "kind": "official",
+          "as_of": "2026",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Приказ Роскомнадзора от 19.02.2024 № 25 (технические условия установки ТСПУ)",
+              "url": "https://pravo.ppt.ru/prikaz/roskomnadzor/n-25-295669"
+            },
+            {
+              "title": "Медиазона: «Штрафы по ТСПУ» (24.03.2026)",
+              "url": "https://zona.media/article/2026/03/24/censorship_daily"
+            },
+            {
+              "title": "The Moscow Times: РКН нашёл нарушения правил установки ТСПУ у 33 операторов (12.01.2026)",
+              "url": "https://ru.themoscowtimes.com/2026/01/12/internet-provaideram-prigrozili-ugolovnimi-delami-zadopusk-rossiyan-nazablokirovannie-saiti-a184293"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capabilities",
+      "title_ru": "Возможности и наблюдаемое поведение",
+      "facts": [
+        {
+          "title_ru": "Три триггера, шесть видов поведения",
+          "text_ru": "В 2022 году ТСПУ срабатывал на SNI в TLS ClientHello, на IP-адрес и на признак QUIC; это давало шесть разных видов блокировки. Поведение одинаково у разных провайдеров — признак централизованного управления.",
+          "value": "SNI / IP / QUIC",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "SNI-I: подмена ответа на RST/ACK",
+          "text_ru": "Основной способ: после ClientHello с запрещённым именем ТСПУ обрезает полезную нагрузку ответных пакетов сервера и меняет флаги на RST/ACK; TTL и номера последовательности не меняются. Состояние блокировки держится 75 секунд.",
+          "value": "75 с",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "SNI-II: тихий сброс пакетов",
+          "text_ru": "Для отдельных доменов вне реестра (в 2022 году — play.google.com, news.google.com, nordvpn.com) после ClientHello проходят ещё 5–8 пакетов, затем пакеты отбрасываются в обе стороны. Таймаут — 420 секунд.",
+          "value": "420 с",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "SNI-IV: резервный механизм",
+          "text_ru": "Для части доменов Facebook, Twitter и Instagram при нестандартной последовательности TCP-пакетов (например, split handshake), когда SNI-I не сработал, ТСПУ сразу отбрасывает все пакеты в обе стороны. Таймаут — 40 секунд.",
+          "value": "40 с",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "IP-блокировка вне реестра",
+          "text_ru": "Исходящие пакеты к заблокированному IP отбрасываются; если соединение открывает заблокированный адрес, запрос проходит, а ответ превращается в RST/ACK. Блокируется и ICMP. Найденные адреса (узел Tor, VPN-провайдеры, сервисы Google) в реестре отсутствовали.",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Срабатывает только на соединения изнутри",
+          "text_ru": "Блокировку запускает только трафик, который инициировал клиент в России; последовательность, начатая удалённой стороной, триггером не служит. Поэтому снаружи блокировки ТСПУ почти не видны.",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            },
+            {
+              "title": "Xue et al., «Throttling Twitter: An Emerging Censorship Technique in Russia», IMC 2021 (PDF)",
+              "url": "https://censorbib.nymity.ch/pdf/Xue2021a.pdf"
+            },
+            {
+              "title": "Heitmann et al., «On Russia's Early Introduction of QUIC SNI Censorship», FOCI 2026 (PDF)",
+              "url": "https://www.petsymposium.org/foci/2026/foci-2026-0010.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Таймаут установленного TCP-соединения — 480 секунд",
+          "text_ru": "Запись об установленном TCP-соединении ТСПУ хранит около 480 секунд — заметно меньше, чем Linux и FreeBSD по умолчанию. Соединение, простоявшее дольше, перестаёт отслеживаться.",
+          "value": "480 с",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Обработка IP-фрагментов",
+          "text_ru": "ТСПУ буферизует фрагменты и пересылает их по отдельности после прихода последнего, переписывая TTL по первому фрагменту. Очередь сбрасывается при дубле или перекрытии, по таймауту около 5 секунд и если фрагментов больше 45; этот лимит исследователи использовали как отпечаток ТСПУ.",
+          "value": "лимит 45 фрагментов, ~5 с",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Сбои срабатывания",
+          "text_ru": "Доля соединений, прошедших мимо блокировки, зависела от провайдера: у «Ростелекома» доли процента (например, 0,084% для SNI-I), у «ЭР-Телекома» до 2,19% (SNI-IV). Там, где на маршруте два устройства, должны отказать оба.",
+          "value": "0,08–2,2% пропусков",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Остаточная блокировка IP",
+          "text_ru": "IP узла Tor, принадлежавшего исследователям, оставался заблокированным как минимум месяц после остановки узла 8 марта 2022 года.",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "QUIC, 2022: блокировка всего зарубежного QUIC v1",
+          "text_ru": "С 4 марта 2022 года отбрасывались UDP-потоки на порт 443, если первый пакет был не короче 1001 байта и содержал версию QUIC 1 (0x00000001); остальные пакеты потока отбрасывались 420 секунд. Версии draft-29 и нестандартные проходили.",
+          "value": "UDP/443, ≥1001 байт, 420 с",
+          "kind": "measured",
+          "as_of": "2022-03",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            },
+            {
+              "title": "Heitmann et al., «On Russia's Early Introduction of QUIC SNI Censorship», FOCI 2026 (PDF)",
+              "url": "https://www.petsymposium.org/foci/2026/foci-2026-0010.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "QUIC, с 2022–2023: блокировка по SNI",
+          "text_ru": "Сплошной фильтр, по данным Cloudflare, сняли около 3 июня 2022 года; не позднее июля 2023-го ТСПУ расшифровывает QUIC Initial и блокирует по SNI. Измерения марта–апреля 2026 года: остаточная блокировка 4-tuple на 420 секунд (каждый пакет продлевает таймер), только исходящий трафик, только QUIC v1 (v2 не затронут), порты уже не только 443.",
+          "value": "420 с, QUIC v2 проходит",
+          "kind": "measured",
+          "as_of": "2026-04",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Heitmann et al., «On Russia's Early Introduction of QUIC SNI Censorship», FOCI 2026 (PDF)",
+              "url": "https://www.petsymposium.org/foci/2026/foci-2026-0010.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Замедление: полисинг с потерей пакетов",
+          "text_ru": "В 2021 году трафик к доменам Twitter ограничивался до 130–150 кбит/с в обе стороны отбрасыванием пакетов сверх лимита. Триггер — SNI; сначала действовало правило *t.co*, задевавшее чужие домены (исправлено 11 марта). Запись о неактивной сессии хранилась около 10 минут.",
+          "value": "130–150 кбит/с",
+          "kind": "measured",
+          "as_of": "2021",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «Throttling Twitter: An Emerging Censorship Technique in Russia», IMC 2021 (PDF)",
+              "url": "https://censorbib.nymity.ch/pdf/Xue2021a.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Жёсткое замедление 2022 года",
+          "text_ru": "С 26 февраля по 4 марта 2022 года twitter.com и fbcdn.net замедлялись тем же механизмом до 600–700 байт в секунду, после чего замедление сменилось блокировкой через RST/ACK.",
+          "value": "600–700 байт/с",
+          "kind": "measured",
+          "as_of": "2022-03",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Замедление YouTube",
+          "text_ru": "С июля 2024 года замедляются соединения с доменами *.googlevideo.com (наблюдение ValdikSS), IP-адреса Google при этом не блокировались. По QUIC замедление началось не позднее 18 июля 2024 года; 8 августа YouTube массово перестал работать через TLS.",
+          "kind": "measured",
+          "as_of": "2024",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Meduza: Russia's YouTube slowdown is targeted throttling (12.07.2024)",
+              "url": "https://meduza.io/en/feature/2024/07/12/traffic-speeds-reveal-that-russia-s-youtube-slowdown-is-targeted-throttling-not-google-global-cache-equipment-failure"
+            },
+            {
+              "title": "Heitmann et al., «On Russia's Early Introduction of QUIC SNI Censorship», FOCI 2026 (PDF)",
+              "url": "https://www.petsymposium.org/foci/2026/foci-2026-0010.pdf"
+            },
+            {
+              "title": "DFRLab: How Russia throttled YouTube for domestic audiences (31.01.2025)",
+              "url": "https://dfrlab.org/2025/01/31/how-russia-throttled-youtube-for-domestic-audiences/"
+            }
+          ]
+        },
+        {
+          "title_ru": "Распознавание VPN-протоколов",
+          "text_ru": "Тесты ValdikSS 7 августа 2023 года: DPI сначала определяет протокол, затем рвёт TCP-сессию или отбрасывает UDP-поток. WireGuard на Tele2 блокировался после 5 пакетов Transport Data от сервера, на проводном МТС — после первого; OpenVPN — после нескольких DATA-пакетов; PPTP — сбросом после Start-Control-Connection-Reply; IKEv2 — на этапе установки. Поведение различалось между операторами.",
+          "kind": "measured",
+          "as_of": "2023-08",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "ntc.party: «Блокировка VPN-протоколов на ТСПУ (05.08.2023 — …)»",
+              "url": "https://ntc.party/t/блокировка-vpn-протоколов-на-тспу-05082023-xxxx202x/5124"
+            },
+            {
+              "title": "Meduza: сбои в работе VPN-протоколов (08.08.2023)",
+              "url": "https://meduza.io/feature/2023/08/08/polzovateli-vtoroy-den-zhaluyutsya-na-sboi-v-rabote-servisov-dlya-obhoda-blokirovok"
+            }
+          ]
+        },
+        {
+          "title_ru": "Какие протоколы под ударом",
+          "text_ru": "В августе 2023 года сообщалось о блокировке OpenVPN, WireGuard, IKEv2/IPsec, L2TP, PPTP и Shadowsocks. В конце ноября 2025 года, по данным РБК, настройки ТСПУ обновили против SOCKS5, VLESS и L2TP; с 2025 года VPN-провайдеры отмечают блокировку OpenVPN с XOR-обфускацией.",
+          "kind": "reported",
+          "as_of": "2025-12",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Meduza: сбои в работе VPN-протоколов (08.08.2023)",
+              "url": "https://meduza.io/feature/2023/08/08/polzovateli-vtoroy-den-zhaluyutsya-na-sboi-v-rabote-servisov-dlya-obhoda-blokirovok"
+            },
+            {
+              "title": "Новая газета Европа (пересказ РБК): РКН обновил настройки ТСПУ для блокировки VPN (04.12.2025)",
+              "url": "https://novayagazeta.eu/articles/2025/12/04/rbk-roskomnadzor-nachal-obnovliat-oborudovanie-chtoby-effektivnee-blokirovat-vpn-news"
+            },
+            {
+              "title": "V. Repin, «The Russian Censorship Circumvention: a 5-Year Journey», FOSDEM 2026 (слайды)",
+              "url": "https://fosdem.org/2026/events/attachments/LJDUCD-rus-censorship-2026-fosdem/slides/266923/fosdem-vp_0eoesvl.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Блокировка ECH",
+          "text_ru": "В ночь на 6 ноября 2024 года начали блокироваться соединения с Encrypted Client Hello от Cloudflare; 7 ноября ЦМУ ССОП заявил, что ECH — средство обхода блокировок и ограничивается ТСПУ.",
+          "kind": "official",
+          "as_of": "2024-11",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Meduza: РКН рекомендовал отказаться от Cloudflare из-за ECH (07.11.2024)",
+              "url": "https://meduza.io/news/2024/11/07/roskomnadzor-rekomendoval-vladeltsam-saytov-otkazatsya-ot-ispolzovaniya-servisa-cloudflare-iz-za-tehnologii-esn-ona-pomogaet-obhodit-blokirovki"
+            }
+          ]
+        },
+        {
+          "title_ru": "Обрыв после ~16 КБ",
+          "text_ru": "С 9 июня 2025 года соединения с сайтами за Cloudflare обрываются после передачи примерно 16 КБ (10–14 пакетов) — для HTTP/1.1, HTTP/2 и HTTP/3. Cloudflare подтвердила это у «Ростелекома», «МегаФона», «Вымпелкома», МТС и МГТС; затронуты также Hetzner, DigitalOcean, OVH.",
+          "value": "~16 КБ",
+          "kind": "measured",
+          "as_of": "2025-06",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Cloudflare Blog: Russian Internet users are unable to access the open Internet (26.06.2025)",
+              "url": "https://blog.cloudflare.com/russian-internet-users-are-unable-to-access-the-open-internet/"
+            }
+          ]
+        },
+        {
+          "title_ru": "«Белые списки» в мобильных сетях",
+          "text_ru": "С сентября 2025 года при отключениях мобильного интернета операторы оставляют доступ к перечню Минцифры (на старте — «Госуслуги», VK, «Яндекс», Ozon, Wildberries, Max и др.). Реализуется ли это на ТСПУ или на оборудовании операторов, публично не подтверждено.",
+          "kind": "official",
+          "as_of": "2025-09",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Хабр: Минцифры о «белых списках» при отключениях мобильного интернета (19.09.2025)",
+              "url": "https://habr.com/ru/post/948520"
+            },
+            {
+              "title": "Zapret wiki: полная блокировка IP зарубежных VPS, ноябрь 2026 (сводка пользовательских сообщений)",
+              "url": "https://publish.obsidian.md/zapretwiki/DPI/vps-full-ip-block-tspu-november-2026"
+            }
+          ]
+        },
+        {
+          "title_ru": "Полная блокировка IP зарубежных хостингов",
+          "text_ru": "Осенью 2026 года пользователи сообщают о полной недоступности из России отдельных адресов зарубежных VPS (TCP и UDP, иногда кроме ICMP). Причины и критерии не установлены; данные — пользовательские отчёты и единичные замеры.",
+          "kind": "reported",
+          "as_of": "2026-11",
+          "confidence": "low",
+          "sources": [
+            {
+              "title": "Zapret wiki: полная блокировка IP зарубежных VPS, ноябрь 2026 (сводка пользовательских сообщений)",
+              "url": "https://publish.obsidian.md/zapretwiki/DPI/vps-full-ip-block-tspu-november-2026"
+            },
+            {
+              "title": "Важные истории: крупнейшая блокировка VPN-сервисов (04.08.2026)",
+              "url": "https://istories.media/news/2026/08/04/vlasti-ustroili-krupneishuyu-blokirovku-vpn-servisov/"
+            }
+          ]
+        },
+        {
+          "title_ru": "Возможности по документации EcoFilter",
+          "text_ru": "Документация EcoFilter, которую цитирует The Insider, описывает блокировку по протоколу, по реестрам Роскомнадзора и категориям сайтов, перенаправление, замедление и вставку дополнительного контента.",
+          "kind": "vendor",
+          "as_of": "2023",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "title_ru": "Управление и правила",
+      "facts": [
+        {
+          "title_ru": "Правовая основа",
+          "text_ru": "Закон 90-ФЗ от 01.05.2019 обязал операторов ставить ТСПУ. Правила централизованного управления сетью утверждены постановлением № 127 от 12.02.2020; с 1 марта 2026 года его заменило постановление № 1667 от 27.10.2025 (действует до 1 марта 2032 года).",
+          "kind": "official",
+          "as_of": "2026",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Федеральный закон от 01.05.2019 № 90-ФЗ (КонсультантПлюс)",
+              "url": "https://www.consultant.ru/document/cons_doc_LAW_323815/"
+            },
+            {
+              "title": "Постановление Правительства РФ от 12.02.2020 № 127 (правила централизованного управления)",
+              "url": "https://legalacts.ru/doc/postanovlenie-pravitelstva-rf-ot-12022020-n-127-ob-utverzhdenii/"
+            },
+            {
+              "title": "Постановление Правительства РФ от 27.10.2025 № 1667",
+              "url": "https://www.kontur-extern.ru/info/normativ/document/1/502615-postanovlenie-pravitelstva-rf-ot-27-10-2025-n-1667"
+            }
+          ]
+        },
+        {
+          "title_ru": "Что считается угрозой",
+          "text_ru": "Среди угроз безопасности в правилах названы доступ к информации, подлежащей блокировке, и противодействие блокировкам. На этом основании блокируются средства обхода, включая VPN.",
+          "kind": "official",
+          "as_of": "2023",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Постановление Правительства РФ от 12.02.2020 № 127 (правила централизованного управления)",
+              "url": "https://legalacts.ru/doc/postanovlenie-pravitelstva-rf-ot-12022020-n-127-ob-utverzhdenii/"
+            },
+            {
+              "title": "Постановление Правительства РФ от 27.10.2025 № 1667",
+              "url": "https://www.kontur-extern.ru/info/normativ/document/1/502615-postanovlenie-pravitelstva-rf-ot-27-10-2025-n-1667"
+            },
+            {
+              "title": "Хабр: Липов — все узлы связи на 100% оснащены ТСПУ (24.10.2023)",
+              "url": "https://habr.com/ru/news/769678/"
+            }
+          ]
+        },
+        {
+          "title_ru": "Команды идут из ГРЧЦ, оператор не участвует",
+          "text_ru": "Правила фильтрации хранятся в Роскомнадзоре; команду на устройство отправляет специалист ГРЧЦ, оператор в процессе не участвует и содержимого правил не видит.",
+          "kind": "reported",
+          "as_of": "2026",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            },
+            {
+              "title": "Новая газета Европа: «Полный гид по блокировкам Рунета» (28.04.2026)",
+              "url": "https://novayagazeta.eu/articles/2026/04/28/polnyi-gid-po-blokirovkam-runeta"
+            },
+            {
+              "title": "Код Дурова (пересказ Forbes): модернизация ТСПУ за 59 млрд (10.09.2024)",
+              "url": "https://kod.ru/rkn-obnovit-tspu-operatorov"
+            }
+          ]
+        },
+        {
+          "title_ru": "Блокировки вне реестра",
+          "text_ru": "ТСПУ блокирует ресурсы, которых нет в публичном реестре Роскомнадзора: в 2021 году домены Twitter в реестр не вносились, в 2022-м вне реестра блокировались IP узлов Tor и VPN и часть доменов Google.",
+          "kind": "measured",
+          "as_of": "2022",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+              "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+            },
+            {
+              "title": "Xue et al., «Throttling Twitter: An Emerging Censorship Technique in Russia», IMC 2021 (PDF)",
+              "url": "https://censorbib.nymity.ch/pdf/Xue2021a.pdf"
+            },
+            {
+              "title": "OONI: Russia started blocking Tor (декабрь 2021)",
+              "url": "https://ooni.org/post/2021-russia-blocks-tor/"
+            }
+          ]
+        },
+        {
+          "title_ru": "Число правил",
+          "text_ru": "По словам эксперта «Информзащиты» в «Коммерсанте», в системе около 2,5 млн правил фильтрации; обычно добавляется 10–15 тысяч в сутки, в ночь на 23 марта 2026 года — около 40 тысяч.",
+          "value": "~2,5 млн правил",
+          "kind": "reported",
+          "as_of": "2026-03",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Коммерсантъ: Минцифры планирует нарастить мощность ТСПУ до 954 Тбит/с (25.03.2026)",
+              "url": "https://kommersant.ru/doc/8533998"
+            }
+          ]
+        },
+        {
+          "title_ru": "Условия установки",
+          "text_ru": "Приказ № 25 от 19.02.2024: запираемые шкафы, бесперебойное питание не менее 4 часов, канал управления не менее 100 Мбит/с с отдельным адресом на каждое устройство, интерфейсы трафика 10/40/100 GbE, удалённый доступ ЦМУ ССОП.",
+          "value": "≥100 Мбит/с, ≥4 ч",
+          "kind": "official",
+          "as_of": "2024-02",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Приказ Роскомнадзора от 19.02.2024 № 25 (технические условия установки ТСПУ)",
+              "url": "https://pravo.ppt.ru/prikaz/roskomnadzor/n-25-295669"
+            },
+            {
+              "title": "Интерфакс: Роскомнадзор разработал требования по оборудованию в рамках закона о рунете (20.06.2019)",
+              "url": "https://www.interfax.ru/russia/665895"
+            }
+          ]
+        },
+        {
+          "title_ru": "Когда оператор может пустить трафик мимо ТСПУ",
+          "text_ru": "По правилам — только при неисправности ТСПУ, несоответствии параметров проектной документации или блокировке того, что блокировать не положено; нужно уведомление в личном кабинете, в двух последних случаях — ещё и указание Роскомнадзора.",
+          "kind": "official",
+          "as_of": "2026",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Постановление Правительства РФ от 27.10.2025 № 1667",
+              "url": "https://www.kontur-extern.ru/info/normativ/document/1/502615-postanovlenie-pravitelstva-rf-ot-27-10-2025-n-1667"
+            },
+            {
+              "title": "Постановление Правительства РФ от 12.02.2020 № 127 (правила централизованного управления)",
+              "url": "https://legalacts.ru/doc/postanovlenie-pravitelstva-rf-ot-12022020-n-127-ob-utverzhdenii/"
+            }
+          ]
+        },
+        {
+          "title_ru": "Как ловят обход ТСПУ",
+          "text_ru": "ГРЧЦ проверяет, открывается ли у провайдера заблокированный сайт; если открывается, а запрос на ТСПУ не зафиксирован, составляется акт. К марту 2026 года известно не менее 10 судебных постановлений, типичный штраф — 250 тысяч рублей.",
+          "value": "≥10 дел, 250 тыс. ₽",
+          "kind": "reported",
+          "as_of": "2026-03",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Медиазона: «Штрафы по ТСПУ» (24.03.2026)",
+              "url": "https://zona.media/article/2026/03/24/censorship_daily"
+            }
+          ]
+        },
+        {
+          "title_ru": "Перезагрузка сбрасывает настройки",
+          "text_ru": "По словам партнёра ComNews Research Леонида Коника, Роскомнадзор периодически удалённо перезагружает ТСПУ, при этом настройки сбрасываются, и какое-то время устройство пропускает весь трафик.",
+          "kind": "reported",
+          "as_of": "2026-03",
+          "confidence": "low",
+          "sources": [
+            {
+              "title": "Meduza (пересказ Forbes): оборудование для блокировок перегружено (19.03.2026)",
+              "url": "https://meduza.io/news/2026/03/19/forbes-roskomnadzor-perestal-spravlyatsya-s-blokirovkami-oborudovanie-u-operatorov-peregruzheno"
+            }
+          ]
+        },
+        {
+          "title_ru": "Настройки различаются по операторам и регионам",
+          "text_ru": "Блокировка VPN-протоколов в 2023 году по-разному работала у разных операторов и даже абонентов; в декабре 2025 года новые ограничения фиксировались в отдельных регионах (Татарстан, Удмуртия, Свердловская, Новосибирская области и др.).",
+          "kind": "reported",
+          "as_of": "2025-12",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "ntc.party: «Блокировка VPN-протоколов на ТСПУ (05.08.2023 — …)»",
+              "url": "https://ntc.party/t/блокировка-vpn-протоколов-на-тспу-05082023-xxxx202x/5124"
+            },
+            {
+              "title": "Новая газета Европа (пересказ РБК): РКН обновил настройки ТСПУ для блокировки VPN (04.12.2025)",
+              "url": "https://novayagazeta.eu/articles/2025/12/04/rbk-roskomnadzor-nachal-obnovliat-oborudovanie-chtoby-effektivnee-blokirovat-vpn-news"
+            },
+            {
+              "title": "V. Repin, «The Russian Censorship Circumvention: a 5-Year Journey», FOSDEM 2026 (слайды)",
+              "url": "https://fosdem.org/2026/events/attachments/LJDUCD-rus-censorship-2026-fosdem/slides/266923/fosdem-vp_0eoesvl.pdf"
+            }
+          ]
+        },
+        {
+          "title_ru": "Машинное обучение в АСБИ",
+          "text_ru": "В ноябре 2026 года Forbes сообщил, что Роскомнадзор отчитался о внедрении фильтрации с алгоритмами машинного обучения в АСБИ (автоматизированная система обеспечения безопасности российского сегмента интернета) за 2,27 млрд рублей. Технических деталей нет.",
+          "value": "2,27 млрд ₽",
+          "kind": "reported",
+          "as_of": "2026-11",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Meduza (пересказ Forbes): РКН запустил фильтрацию трафика с ИИ (13.11.2026)",
+              "url": "https://meduza.io/news/2026/11/13/roskomnadzor-zapustil-sistemu-filtratsii-trafika-s-primeneniem-ii-na-nee-potratili-dva-milliarda-rubley"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "title_ru": "Мощность, сбои и бюджет",
+      "facts": [
+        {
+          "title_ru": "Целевая мощность к 2030 году",
+          "text_ru": "По паспорту федерального проекта «Инфраструктура кибербезопасности», пропускная способность ТСПУ к 2030 году должна вырасти до 954 Тбит/с; прежний план в пересказе «Коммерсанта» — 752,6 Тбит/с, в пересказах Forbes 2024 года — 725,6 Тбит/с.",
+          "value": "954 Тбит/с к 2030",
+          "kind": "reported",
+          "as_of": "2026-03",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Коммерсантъ: Минцифры планирует нарастить мощность ТСПУ до 954 Тбит/с (25.03.2026)",
+              "url": "https://kommersant.ru/doc/8533998"
+            },
+            {
+              "title": "Хабр (пересказ Forbes): РКН потратит 59 млрд на обновление ТСПУ (10.09.2024)",
+              "url": "https://habr.com/ru/articles/842096"
+            }
+          ]
+        },
+        {
+          "title_ru": "Текущая мощность прямо не названа",
+          "text_ru": "СМИ пишут, что 954 Тбит/с — это в 2,5 раза выше текущего уровня, то есть около 380 Тбит/с; сама эта цифра в источниках не приводится и получена делением.",
+          "value": "~380 Тбит/с (расчёт)",
+          "kind": "reported",
+          "as_of": "2026-03",
+          "confidence": "low",
+          "sources": [
+            {
+              "title": "Фонтанка: что означают планы Минцифры усилить контроль за интернетом (25.03.2026)",
+              "url": "https://www.fontanka.ru/2026/03/25/76330376/"
+            },
+            {
+              "title": "Коммерсантъ: Минцифры планирует нарастить мощность ТСПУ до 954 Тбит/с (25.03.2026)",
+              "url": "https://kommersant.ru/doc/8533998"
+            }
+          ]
+        },
+        {
+          "title_ru": "Трафик через ТСПУ",
+          "text_ru": "По данным Роскомнадзора в пересказе СМИ, в 2025 году трафик через ТСПУ превысил 132,3 Тбит/с. «Коммерсантъ» оценивает средний трафик Рунета примерно в 30 Тбит/с (188,5 эксабайта за 2024 год). Цифры считаются по-разному и между собой не сопоставимы.",
+          "value": "132,3 Тбит/с (2025)",
+          "kind": "official",
+          "as_of": "2025",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "The Moscow Times: РКН нашёл нарушения правил установки ТСПУ у 33 операторов (12.01.2026)",
+              "url": "https://ru.themoscowtimes.com/2026/01/12/internet-provaideram-prigrozili-ugolovnimi-delami-zadopusk-rossiyan-nazablokirovannie-saiti-a184293"
+            },
+            {
+              "title": "Коммерсантъ: Минцифры планирует нарастить мощность ТСПУ до 954 Тбит/с (25.03.2026)",
+              "url": "https://kommersant.ru/doc/8533998"
+            }
+          ]
+        },
+        {
+          "title_ru": "Охват трафика",
+          "text_ru": "По паспорту проекта, АСБИ должна обрабатывать 100% трафика российского сегмента уже в 2026 году.",
+          "value": "100% в 2026 (план)",
+          "kind": "reported",
+          "as_of": "2026-03",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Коммерсантъ: Минцифры планирует нарастить мощность ТСПУ до 954 Тбит/с (25.03.2026)",
+              "url": "https://kommersant.ru/doc/8533998"
+            }
+          ]
+        },
+        {
+          "title_ru": "Бюджет модернизации",
+          "text_ru": "В 2024 году на модернизацию ТСПУ в 2025–2030 годах заложили 58,97 млрд рублей (из 68,77 млрд на весь федеральный проект). В марте 2026 года финансирование проекта увеличили на 14,9 млрд — до 83,7 млрд рублей.",
+          "value": "83,7 млрд ₽",
+          "kind": "reported",
+          "as_of": "2026-03",
+          "confidence": "high",
+          "sources": [
+            {
+              "title": "Meduza (пересказ Forbes): 59 млрд рублей на модернизацию ТСПУ (10.09.2024)",
+              "url": "https://meduza.io/news/2024/09/10/forbes-roskomnadzor-zalozhil-59-milliardov-rubley-na-modernizatsiyu-oborudovaniya-dlya-blokirovok-v-blizhayshie-pyat-let"
+            },
+            {
+              "title": "Хабр (пересказ Forbes): РКН потратит 59 млрд на обновление ТСПУ (10.09.2024)",
+              "url": "https://habr.com/ru/articles/842096"
+            },
+            {
+              "title": "Коммерсантъ: Минцифры планирует нарастить мощность ТСПУ до 954 Тбит/с (25.03.2026)",
+              "url": "https://kommersant.ru/doc/8533998"
+            }
+          ]
+        },
+        {
+          "title_ru": "Прежние расходы",
+          "text_ru": "По данным The Insider, первый этап (контракт 2020 года) стоил 4,3 млрд рублей, расходы на 2022–2024 годы планировались около 24,7 млрд, из них серверы — более 4,8 млрд.",
+          "value": "~24,7 млрд ₽ (2022–2024)",
+          "kind": "reported",
+          "as_of": "2023",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            }
+          ]
+        },
+        {
+          "title_ru": "Цель по блокировке VPN",
+          "text_ru": "Паспорт проекта ставит цель довести эффективность ограничения доступа к средствам обхода блокировок до 96% к 2030 году. Аналитик Эльдар Муртазин оценивал текущую эффективность блокировок в 60–65%.",
+          "value": "96% к 2030",
+          "kind": "reported",
+          "as_of": "2026-03",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Meduza (пересказ Forbes): 59 млрд рублей на модернизацию ТСПУ (10.09.2024)",
+              "url": "https://meduza.io/news/2024/09/10/forbes-roskomnadzor-zalozhil-59-milliardov-rubley-na-modernizatsiyu-oborudovaniya-dlya-blokirovok-v-blizhayshie-pyat-let"
+            },
+            {
+              "title": "Фонтанка: что означают планы Минцифры усилить контроль за интернетом (25.03.2026)",
+              "url": "https://www.fontanka.ru/2026/03/25/76330376/"
+            }
+          ]
+        },
+        {
+          "title_ru": "Перегрузка, март 2026",
+          "text_ru": "Forbes со ссылкой на источник у оператора сообщил, что ТСПУ перегружены: временно открывались WhatsApp и YouTube. Версии — переброска ресурсов на замедление Telegram и нагрузка от MTProxy. Роскомнадзор заявил, что сведения о нехватке мощностей не соответствуют действительности.",
+          "kind": "reported",
+          "as_of": "2026-03",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Meduza (пересказ Forbes): оборудование для блокировок перегружено (19.03.2026)",
+              "url": "https://meduza.io/news/2026/03/19/forbes-roskomnadzor-perestal-spravlyatsya-s-blokirovkami-oborudovanie-u-operatorov-peregruzheno"
+            }
+          ]
+        },
+        {
+          "title_ru": "Режим bypass при перегрузке",
+          "text_ru": "По словам источника «Коммерсанта» на телеком-рынке, при перегрузке ТСПУ переходит в bypass и трафик идёт без фильтрации; так было в ночь на 23 марта 2026 года на фоне резкого роста числа правил.",
+          "kind": "reported",
+          "as_of": "2026-03",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Коммерсантъ: Минцифры планирует нарастить мощность ТСПУ до 954 Тбит/с (25.03.2026)",
+              "url": "https://kommersant.ru/doc/8533998"
+            }
+          ]
+        },
+        {
+          "title_ru": "Сбой 14 января 2025 года",
+          "text_ru": "Около 17:10 мск примерно на 20 минут перестали открываться российские и зарубежные сервисы у всех крупных операторов. Роскомнадзор назвал это кратковременным нарушением связности; участники рынка связали сбой с некорректным обновлением ТСПУ. Официально причина не названа.",
+          "value": "~20 минут",
+          "kind": "reported",
+          "as_of": "2025-01",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "Коммерсантъ: сбой интернета 14 января 2025 года",
+              "url": "https://www.kommersant.ru/doc/7431970"
+            }
+          ]
+        },
+        {
+          "title_ru": "Производительность одного устройства",
+          "text_ru": "Публичных данных о пропускной способности одного комплекса ТСПУ найти не удалось. Косвенно известны только интерфейсы (10/40/100 GbE по приказу № 25) и карты 4×10 Гбит/с в серверах закупки 2026 года.",
+          "kind": "official",
+          "as_of": "2026",
+          "confidence": "low",
+          "sources": [
+            {
+              "title": "Приказ Роскомнадзора от 19.02.2024 № 25 (технические условия установки ТСПУ)",
+              "url": "https://pravo.ppt.ru/prikaz/roskomnadzor/n-25-295669"
+            },
+            {
+              "title": "SecurityLab (по данным CNews): закупка ДЦОА 154 серверов на 1,31 млрд (11.06.2026)",
+              "url": "https://www.securitylab.ru/news/573655.php"
+            }
+          ]
+        },
+        {
+          "title_ru": "Расходы операторов",
+          "text_ru": "Оператор оплачивает размещение, электричество и канал управления 100 Мбит/с; сами устройства поставляются за счёт государства.",
+          "kind": "reported",
+          "as_of": "2023",
+          "confidence": "medium",
+          "sources": [
+            {
+              "title": "The Insider: из чего состоят ТСПУ и кто их поставляет (2023)",
+              "url": "https://theins.ru/amp/politika/265575"
+            },
+            {
+              "title": "Приказ Роскомнадзора от 19.02.2024 № 25 (технические условия установки ТСПУ)",
+              "url": "https://pravo.ppt.ru/prikaz/roskomnadzor/n-25-295669"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2019-05-01",
+      "title_ru": "Подписан закон о «суверенном интернете»",
+      "text_ru": "Закон 90-ФЗ обязал операторов устанавливать ТСПУ и ввёл централизованное управление сетью.",
+      "sources": [
+        {
+          "title": "Федеральный закон от 01.05.2019 № 90-ФЗ (КонсультантПлюс)",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_323815/"
+        }
+      ]
+    },
+    {
+      "date": "2019-06-19",
+      "title_ru": "Проект техусловий установки ТСПУ",
+      "text_ru": "Роскомнадзор опубликовал проект приказа: запираемые шкафы, канал управления 100 Мбит/с, весь трафик через оборудование.",
+      "sources": [
+        {
+          "title": "Интерфакс: Роскомнадзор разработал требования по оборудованию в рамках закона о рунете (20.06.2019)",
+          "url": "https://www.interfax.ru/russia/665895"
+        }
+      ]
+    },
+    {
+      "date": "2020-02-12",
+      "title_ru": "Правила централизованного управления",
+      "text_ru": "Правительство утвердило постановление № 127 — порядок управления сетью и ТСПУ.",
+      "sources": [
+        {
+          "title": "Постановление Правительства РФ от 12.02.2020 № 127 (правила централизованного управления)",
+          "url": "https://legalacts.ru/doc/postanovlenie-pravitelstva-rf-ot-12022020-n-127-ob-utverzhdenii/"
+        }
+      ]
+    },
+    {
+      "date": "2021-03-10",
+      "title_ru": "Замедление Twitter",
+      "text_ru": "Первое зафиксированное применение ТСПУ: Twitter замедлен до 130–150 кбит/с на 100% мобильных и 50% стационарных подключений; правило *t.co* задело посторонние домены.",
+      "sources": [
+        {
+          "title": "Xue et al., «Throttling Twitter: An Emerging Censorship Technique in Russia», IMC 2021 (PDF)",
+          "url": "https://censorbib.nymity.ch/pdf/Xue2021a.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2021-05-17",
+      "title_ru": "Замедление Twitter снято на проводных сетях",
+      "text_ru": "Около 16:40 мск замедление сняли на стационарных сетях, на мобильных оно продолжилось.",
+      "sources": [
+        {
+          "title": "Xue et al., «Throttling Twitter: An Emerging Censorship Technique in Russia», IMC 2021 (PDF)",
+          "url": "https://censorbib.nymity.ch/pdf/Xue2021a.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2021-12-01",
+      "title_ru": "Блокировка Tor",
+      "text_ru": "Часть провайдеров начала блокировать сеть Tor по IP-адресам, которых нет в реестре; сайт torproject.org внесён в реестр 7 декабря.",
+      "sources": [
+        {
+          "title": "OONI: Russia started blocking Tor (декабрь 2021)",
+          "url": "https://ooni.org/post/2021-russia-blocks-tor/"
+        }
+      ]
+    },
+    {
+      "date": "2022-02-26",
+      "title_ru": "Жёсткое замедление Twitter и Facebook",
+      "text_ru": "Twitter и CDN Facebook замедлены до 600–700 байт в секунду.",
+      "sources": [
+        {
+          "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        },
+        {
+          "title": "OONI: New blocks emerge in Russia amid war in Ukraine (март 2022)",
+          "url": "https://ooni.org/post/2022-russia-blocks-amid-ru-ua-conflict/"
+        }
+      ]
+    },
+    {
+      "date": "2022-03-04",
+      "title_ru": "Блокировка Twitter и Facebook, фильтр QUIC",
+      "text_ru": "Замедление сменилось блокировкой через RST/ACK; в тот же день начал отбрасываться зарубежный QUIC v1, заблокированы Би-би-си, Deutsche Welle, «Медуза».",
+      "sources": [
+        {
+          "title": "Xue et al., «TSPU: Russia's Decentralized Censorship System», IMC 2022 (PDF)",
+          "url": "https://jedcrandall.github.io/courses/cse548spring2024/tspu-imc22.pdf"
+        },
+        {
+          "title": "OONI: New blocks emerge in Russia amid war in Ukraine (март 2022)",
+          "url": "https://ooni.org/post/2022-russia-blocks-amid-ru-ua-conflict/"
+        },
+        {
+          "title": "Ведомости: как в России боролись с соцсетями и мессенджерами (справка)",
+          "url": "https://www.vedomosti.ru/spravka/kak-v-rossii-borolis-s-sotssetyami-i-messendzherami"
+        }
+      ]
+    },
+    {
+      "date": "2022-03-14",
+      "title_ru": "Блокировка Instagram",
+      "text_ru": "Instagram заблокирован после решения Meta временно разрешить призывы к насилию против российских военных.",
+      "sources": [
+        {
+          "title": "Ведомости: как в России боролись с соцсетями и мессенджерами (справка)",
+          "url": "https://www.vedomosti.ru/spravka/kak-v-rossii-borolis-s-sotssetyami-i-messendzherami"
+        }
+      ]
+    },
+    {
+      "date": "2022-06-03",
+      "title_ru": "Снят сплошной фильтр QUIC",
+      "text_ru": "По данным Cloudflare, доля QUIC из России вернулась к прежнему уровню; позднее блокировка QUIC стала выборочной по SNI.",
+      "sources": [
+        {
+          "title": "Heitmann et al., «On Russia's Early Introduction of QUIC SNI Censorship», FOCI 2026 (PDF)",
+          "url": "https://www.petsymposium.org/foci/2026/foci-2026-0010.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2023-08-07",
+      "title_ru": "Массовая блокировка VPN-протоколов",
+      "text_ru": "На мобильных сетях начали блокироваться OpenVPN, WireGuard, IKEv2, L2TP и PPTP; к вечеру 8 августа блокировки частично сняли.",
+      "sources": [
+        {
+          "title": "Meduza: сбои в работе VPN-протоколов (08.08.2023)",
+          "url": "https://meduza.io/feature/2023/08/08/polzovateli-vtoroy-den-zhaluyutsya-na-sboi-v-rabote-servisov-dlya-obhoda-blokirovok"
+        },
+        {
+          "title": "ntc.party: «Блокировка VPN-протоколов на ТСПУ (05.08.2023 — …)»",
+          "url": "https://ntc.party/t/блокировка-vpn-протоколов-на-тспу-05082023-xxxx202x/5124"
+        }
+      ]
+    },
+    {
+      "date": "2023-10-24",
+      "title_ru": "РКН заявил о 100% покрытии",
+      "text_ru": "Андрей Липов сообщил, что узлы мобильной, широкополосной и трансграничной связи закрыты ТСПУ на 100%.",
+      "sources": [
+        {
+          "title": "Хабр: Липов — все узлы связи на 100% оснащены ТСПУ (24.10.2023)",
+          "url": "https://habr.com/ru/news/769678/"
+        },
+        {
+          "title": "Медиазона: Роскомнадзор отчитался об установке ТСПУ (25.10.2023)",
+          "url": "https://zona.media/news/2023/10/25/tspu"
+        }
+      ]
+    },
+    {
+      "date": "2024-02-19",
+      "title_ru": "Новые техусловия установки ТСПУ",
+      "text_ru": "Роскомнадзор утвердил приказом № 25 действующие технические условия установки ТСПУ и требования к сетям связи.",
+      "sources": [
+        {
+          "title": "Приказ Роскомнадзора от 19.02.2024 № 25 (технические условия установки ТСПУ)",
+          "url": "https://pravo.ppt.ru/prikaz/roskomnadzor/n-25-295669"
+        }
+      ]
+    },
+    {
+      "date": "2024-07-11",
+      "title_ru": "Начало замедления YouTube",
+      "text_ru": "По данным источника в отрасли, замедление началось с «Ростелекома» и Tele2; «Ростелеком» объяснил его износом серверов Google Global Cache.",
+      "sources": [
+        {
+          "title": "Meduza: Russia's YouTube slowdown is targeted throttling (12.07.2024)",
+          "url": "https://meduza.io/en/feature/2024/07/12/traffic-speeds-reveal-that-russia-s-youtube-slowdown-is-targeted-throttling-not-google-global-cache-equipment-failure"
+        },
+        {
+          "title": "DFRLab: How Russia throttled YouTube for domestic audiences (31.01.2025)",
+          "url": "https://dfrlab.org/2025/01/31/how-russia-throttled-youtube-for-domestic-audiences/"
+        }
+      ]
+    },
+    {
+      "date": "2024-08-08",
+      "title_ru": "YouTube массово перестал работать",
+      "text_ru": "После нескольких недель замедления пользователи по всей стране сообщили о недоступности YouTube.",
+      "sources": [
+        {
+          "title": "DFRLab: How Russia throttled YouTube for domestic audiences (31.01.2025)",
+          "url": "https://dfrlab.org/2025/01/31/how-russia-throttled-youtube-for-domestic-audiences/"
+        },
+        {
+          "title": "Heitmann et al., «On Russia's Early Introduction of QUIC SNI Censorship», FOCI 2026 (PDF)",
+          "url": "https://www.petsymposium.org/foci/2026/foci-2026-0010.pdf"
+        }
+      ]
+    },
+    {
+      "date": "2024-08-09",
+      "title_ru": "Блокировка Signal",
+      "text_ru": "Роскомнадзор объявил об ограничении доступа к Signal.",
+      "sources": [
+        {
+          "title": "Медиазона: Роскомнадзор заблокировал Signal (09.08.2024)",
+          "url": "https://zona.media/news/2024/08/09/signal-rkn"
+        }
+      ]
+    },
+    {
+      "date": "2024-09-10",
+      "title_ru": "План модернизации на 59 млрд",
+      "text_ru": "Forbes сообщил о 58,97 млрд рублей на модернизацию ТСПУ в 2025–2030 годах и цели блокировать 96% VPN.",
+      "sources": [
+        {
+          "title": "Meduza (пересказ Forbes): 59 млрд рублей на модернизацию ТСПУ (10.09.2024)",
+          "url": "https://meduza.io/news/2024/09/10/forbes-roskomnadzor-zalozhil-59-milliardov-rubley-na-modernizatsiyu-oborudovaniya-dlya-blokirovok-v-blizhayshie-pyat-let"
+        },
+        {
+          "title": "Хабр (пересказ Forbes): РКН потратит 59 млрд на обновление ТСПУ (10.09.2024)",
+          "url": "https://habr.com/ru/articles/842096"
+        }
+      ]
+    },
+    {
+      "date": "2024-10-08",
+      "title_ru": "Блокировка Discord",
+      "text_ru": "Роскомнадзор объявил о блокировке Discord.",
+      "sources": [
+        {
+          "title": "Медиазона: Роскомнадзор заблокировал Discord (08.10.2024)",
+          "url": "https://zona.media/news/2024/10/08/discord"
+        }
+      ]
+    },
+    {
+      "date": "2024-11-06",
+      "title_ru": "Блокировка Cloudflare ECH",
+      "text_ru": "Начали блокироваться соединения с Encrypted Client Hello; 7 ноября ЦМУ ССОП рекомендовал отказаться от CDN Cloudflare.",
+      "sources": [
+        {
+          "title": "Meduza: РКН рекомендовал отказаться от Cloudflare из-за ECH (07.11.2024)",
+          "url": "https://meduza.io/news/2024/11/07/roskomnadzor-rekomendoval-vladeltsam-saytov-otkazatsya-ot-ispolzovaniya-servisa-cloudflare-iz-za-tehnologii-esn-ona-pomogaet-obhodit-blokirovki"
+        }
+      ]
+    },
+    {
+      "date": "2024-12-13",
+      "title_ru": "Блокировка Viber",
+      "text_ru": "Роскомнадзор объявил о блокировке Viber.",
+      "sources": [
+        {
+          "title": "Медиазона: Роскомнадзор заблокировал Viber (13.12.2024)",
+          "url": "https://zona.media/news/2024/12/13/viber"
+        }
+      ]
+    },
+    {
+      "date": "2025-01-14",
+      "title_ru": "Сбой Рунета на 20 минут",
+      "text_ru": "У всех крупных операторов перестали открываться сайты и приложения; участники рынка связали сбой с обновлением ТСПУ.",
+      "sources": [
+        {
+          "title": "Коммерсантъ: сбой интернета 14 января 2025 года",
+          "url": "https://www.kommersant.ru/doc/7431970"
+        }
+      ]
+    },
+    {
+      "date": "2025-05",
+      "title_ru": "Начало массовых отключений мобильного интернета",
+      "text_ru": "В первых числах мая начались регулярные отключения; за 2025 год проект «На связи» насчитал около 11,9 тысячи, пик — 2099 в августе.",
+      "sources": [
+        {
+          "title": "The Moscow Times (данные «На связи»): почти 12 тысяч отключений в 2025 году (31.12.2025)",
+          "url": "https://ru.themoscowtimes.com/2025/12/31/v-rossiiskih-regionah-pochti-12-tisyach-raz-otklyuchali-internet-v-2025-godu-a184027"
+        }
+      ]
+    },
+    {
+      "date": "2025-06-09",
+      "title_ru": "«16 килобайт»",
+      "text_ru": "Соединения с ресурсами за Cloudflare и рядом зарубежных хостингов стали обрываться после примерно 16 КБ данных.",
+      "sources": [
+        {
+          "title": "Cloudflare Blog: Russian Internet users are unable to access the open Internet (26.06.2025)",
+          "url": "https://blog.cloudflare.com/russian-internet-users-are-unable-to-access-the-open-internet/"
+        }
+      ]
+    },
+    {
+      "date": "2025-08",
+      "title_ru": "Ограничение звонков в Telegram и WhatsApp",
+      "text_ru": "Роскомнадзор начал блокировать голосовые звонки в обоих мессенджерах, сославшись на борьбу с мошенничеством.",
+      "sources": [
+        {
+          "title": "Ведомости: как в России боролись с соцсетями и мессенджерами (справка)",
+          "url": "https://www.vedomosti.ru/spravka/kak-v-rossii-borolis-s-sotssetyami-i-messendzherami"
+        },
+        {
+          "title": "Meduza: WhatsApp заявил о попытке полной блокировки в России (12.02.2026)",
+          "url": "https://meduza.io/news/2026/02/12/eto-shag-nazad-kotoryy-mozhet-privesti-tolko-k-snizheniyu-bezopasnosti-lyudey-whatsapp-zayavil-chto-v-rossii-popytalis-polnostyu-zablokirovat-messendzher"
+        }
+      ]
+    },
+    {
+      "date": "2025-09-05",
+      "title_ru": "Пилот «белых списков»",
+      "text_ru": "Минцифры объявило перечень сервисов, доступных при отключениях мобильного интернета.",
+      "sources": [
+        {
+          "title": "Хабр: Минцифры о «белых списках» при отключениях мобильного интернета (19.09.2025)",
+          "url": "https://habr.com/ru/post/948520"
+        }
+      ]
+    },
+    {
+      "date": "2025-10-27",
+      "title_ru": "Новые правила управления сетью",
+      "text_ru": "Принято постановление № 1667, с 1 марта 2026 года заменившее постановление № 127.",
+      "sources": [
+        {
+          "title": "Постановление Правительства РФ от 27.10.2025 № 1667",
+          "url": "https://www.kontur-extern.ru/info/normativ/document/1/502615-postanovlenie-pravitelstva-rf-ot-27-10-2025-n-1667"
+        }
+      ]
+    },
+    {
+      "date": "2025-11",
+      "title_ru": "Начало блокировки WhatsApp, новые фильтры VPN",
+      "text_ru": "В конце ноября началась поэтапная блокировка WhatsApp; настройки ТСПУ обновили против SOCKS5, VLESS и L2TP.",
+      "sources": [
+        {
+          "title": "Ведомости: как в России боролись с соцсетями и мессенджерами (справка)",
+          "url": "https://www.vedomosti.ru/spravka/kak-v-rossii-borolis-s-sotssetyami-i-messendzherami"
+        },
+        {
+          "title": "Новая газета Европа (пересказ РБК): РКН обновил настройки ТСПУ для блокировки VPN (04.12.2025)",
+          "url": "https://novayagazeta.eu/articles/2025/12/04/rbk-roskomnadzor-nachal-obnovliat-oborudovanie-chtoby-effektivnee-blokirovat-vpn-news"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-12",
+      "title_ru": "Нарушения у 33 операторов",
+      "text_ru": "Роскомнадзор сообщил о нарушениях правил установки ТСПУ у 33 операторов и напомнил об уголовной ответственности за повтор.",
+      "sources": [
+        {
+          "title": "The Moscow Times: РКН нашёл нарушения правил установки ТСПУ у 33 операторов (12.01.2026)",
+          "url": "https://ru.themoscowtimes.com/2026/01/12/internet-provaideram-prigrozili-ugolovnimi-delami-zadopusk-rossiyan-nazablokirovannie-saiti-a184293"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-10",
+      "title_ru": "Ограничения Telegram",
+      "text_ru": "Роскомнадзор объявил о «последовательных ограничениях» Telegram; массовые сбои начались 9 февраля.",
+      "sources": [
+        {
+          "title": "Mediazona (EN): Russia starts second attempt to block Telegram (10.02.2026)",
+          "url": "https://en.zona.media/article/2026/02/10/telegram"
+        },
+        {
+          "title": "Meduza: WhatsApp заявил о попытке полной блокировки в России (12.02.2026)",
+          "url": "https://meduza.io/news/2026/02/12/eto-shag-nazad-kotoryy-mozhet-privesti-tolko-k-snizheniyu-bezopasnosti-lyudey-whatsapp-zayavil-chto-v-rossii-popytalis-polnostyu-zablokirovat-messendzher"
+        },
+        {
+          "title": "Ведомости: как в России боролись с соцсетями и мессенджерами (справка)",
+          "url": "https://www.vedomosti.ru/spravka/kak-v-rossii-borolis-s-sotssetyami-i-messendzherami"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-11",
+      "title_ru": "WhatsApp и YouTube убраны из НСДИ",
+      "text_ru": "Сообщалось об удалении доменов WhatsApp и YouTube из Национальной системы доменных имён; 12 февраля WhatsApp заявил о попытке полной блокировки.",
+      "sources": [
+        {
+          "title": "Meduza: WhatsApp заявил о попытке полной блокировки в России (12.02.2026)",
+          "url": "https://meduza.io/news/2026/02/12/eto-shag-nazad-kotoryy-mozhet-privesti-tolko-k-snizheniyu-bezopasnosti-lyudey-whatsapp-zayavil-chto-v-rossii-popytalis-polnostyu-zablokirovat-messendzher"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-19",
+      "title_ru": "Сообщения о перегрузке ТСПУ",
+      "text_ru": "Forbes сообщил, что оборудование не справляется: временно открывались WhatsApp и YouTube; Роскомнадзор это отрицал.",
+      "sources": [
+        {
+          "title": "Meduza (пересказ Forbes): оборудование для блокировок перегружено (19.03.2026)",
+          "url": "https://meduza.io/news/2026/03/19/forbes-roskomnadzor-perestal-spravlyatsya-s-blokirovkami-oborudovanie-u-operatorov-peregruzheno"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-25",
+      "title_ru": "План 954 Тбит/с",
+      "text_ru": "«Коммерсантъ» сообщил о планах довести мощность ТСПУ до 954 Тбит/с к 2030 году и увеличить финансирование до 83,7 млрд рублей.",
+      "sources": [
+        {
+          "title": "Коммерсантъ: Минцифры планирует нарастить мощность ТСПУ до 954 Тбит/с (25.03.2026)",
+          "url": "https://kommersant.ru/doc/8533998"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-09",
+      "title_ru": "Закупка серверов ДЦОА",
+      "text_ru": "CNews сообщил о закупке не менее 154 серверов на 1,31 млрд рублей.",
+      "sources": [
+        {
+          "title": "SecurityLab (по данным CNews): закупка ДЦОА 154 серверов на 1,31 млрд (11.06.2026)",
+          "url": "https://www.securitylab.ru/news/573655.php"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-04",
+      "title_ru": "Крупная волна блокировок VPN",
+      "text_ru": "Одновременно перестали работать более 20 VPN-сервисов и хостингов, блокировки шли по адресам и подсетям.",
+      "sources": [
+        {
+          "title": "Важные истории: крупнейшая блокировка VPN-сервисов (04.08.2026)",
+          "url": "https://istories.media/news/2026/08/04/vlasti-ustroili-krupneishuyu-blokirovku-vpn-servisov/"
+        },
+        {
+          "title": "Zapret wiki: полная блокировка IP зарубежных VPS, ноябрь 2026 (сводка пользовательских сообщений)",
+          "url": "https://publish.obsidian.md/zapretwiki/DPI/vps-full-ip-block-tspu-november-2026"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "title_ru": "Фильтрация с машинным обучением",
+      "text_ru": "Forbes сообщил, что Роскомнадзор отчитался о внедрении ML-фильтрации в АСБИ за 2,27 млрд рублей.",
+      "sources": [
+        {
+          "title": "Meduza (пересказ Forbes): РКН запустил фильтрацию трафика с ИИ (13.11.2026)",
+          "url": "https://meduza.io/news/2026/11/13/roskomnadzor-zapustil-sistemu-filtratsii-trafika-s-primeneniem-ii-na-nee-potratili-dva-milliarda-rubley"
+        }
+      ]
+    }
+  ],
+  "notes_ru": [
+    "Большинство точных технических параметров (таймауты 40/75/420/480 с, лимит 45 фрагментов, расположение устройств) измерены в 2021–2022 годах на трёх–восьми точках. Параметры QUIC перепроверены в марте–апреле 2026 года (FOCI 2026); остальные с тех пор в рецензируемых работах не обновлялись и могли измениться.",
+    "Рецензируемых измерений блокировки VPN-протоколов (OpenVPN, WireGuard, VLESS и др.) в России найти не удалось: данные — тесты на форуме ntc.party, сообщения VPN-провайдеров и журналистика. Поведение различается по операторам, регионам и времени.",
+    "Производительность одного устройства ТСПУ, точная модель сетевых карт и версия ПО публично не подтверждены. Состав оборудования известен из расследований The Insider (2023) и «Новой газеты Европа» (2026), которые опираются на утечки и таможенные данные; производитель эти сведения не подтверждал.",
+    "Расхождение по bypass: The Insider (2023) называет поставщиком Silicom, «Новая газета Европа» (2026) — «Булат» и «Сигналтек». Вероятно, это смена поставщика, но прямо об этом источники не пишут.",
+    "Числа устройств несопоставимы: 6871 «ТСПУ-звено» (измерение 2022), около 5000 устройств на ~350 узлах (контракт по The Insider), 860 → 1360 → 1320 → 1406 узлов (данные РКН за 2022–2025). Источники считают разные сущности — устройства, узлы связи, площадки, — и определения не раскрыты.",
+    "Расхождение по прежней целевой мощности: 725,6 Тбит/с (пересказы Forbes, 2024) против 752,6 Тбит/с («Коммерсантъ», 2026). Одна из цифр, вероятно, опечатка; первоисточник (паспорт проекта) не опубликован.",
+    "Текущая суммарная мощность ТСПУ официально не названа; около 380 Тбит/с — расчёт из формулировки «в 2,5 раза». Цифры 132,3 Тбит/с (трафик через ТСПУ, РКН) и ~30 Тбит/с (средний трафик Рунета, «Коммерсантъ») получены разными способами.",
+    "Цель по блокировке VPN — 96% по публикациям Forbes 2024 года. В поисковой выдаче встречалась и цифра 92%, но источник открыть и проверить не удалось, поэтому в базу она не включена.",
+    "Заявление о 100% покрытии — слова главы Роскомнадзора без независимой проверки; при этом в 2026 году суды штрафуют операторов за трафик мимо ТСПУ, то есть охват фактически неполный.",
+    "Причины сбоя 14 января 2025 года и эпизодов марта 2026 года официально не раскрыты; связь с ТСПУ — версии участников рынка и анонимных источников. Роскомнадзор перегрузку отрицает.",
+    "Механизм «белых списков» в мобильных сетях (ТСПУ или оборудование операторов) публично не подтверждён. Полные отключения мобильного интернета технически могут выполняться и без ТСПУ.",
+    "Статус Telegram и WhatsApp на конец 2026 года по найденным источникам точно установить не удалось: последние проверенные материалы — февраль–март 2026 года. Официального объявления о полной блокировке Telegram в открытых источниках не найдено.",
+    "События осени 2026 года (полная блокировка IP зарубежных VPS, детектирование VPN через приложения) описаны по пользовательским сообщениям и единичным замерам; достоверность низкая.",
+    "Публикация NYT 2022 года об утечке документов Роскомнадзора касается слежки за пользователями в Башкортостане, а не ТСПУ, и в базу не включена. Текст 90-ФЗ на kremlin.ru открыть не удалось, использована карточка КонсультантПлюс."
+  ]
+}
